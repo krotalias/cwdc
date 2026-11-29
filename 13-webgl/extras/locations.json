@@ -1,5 +1,20 @@
 {
-    "Null Island": {
+    "Null Island": {"Port Moresby": {
+        "country": "⚔ Papua New Guinea",
+        "remarkable": [
+            "Sir Fairfax Moresby (Admiral of the Fleet), 1786-1877",
+            "Britsh protectorate, 6 November 1844",
+            "Captain John Moresby (son) explored and named the harbour, 1873",
+            "Established, 1885",
+            "British New Guinea (Crown colony), 4 September 1888",
+            "Possession passed to Australia, 18 March 1902",
+            "Territory of Papua (Papua Act 1905), 1 September 1906",
+            "Independence day, 16 September 1975",
+            "Battle of Port Moresby, 3 February 1942 - 17 August 1943"
+        ],
+        "latitude": -9.478889,
+        "longitude": 147.149444
+    },
         "country": "Gulf of Guinea",
         "remarkable": ["Prime Meridian and Equator intersection"],
         "latitude": 0,
@@ -4925,11 +4940,26 @@
         "latitude": -10.5333312,
         "longitude": 161.0333332
     },
+    "Lunga Point": {
+        "country": "⚔ Solomon Islands",
+        "remarkable": [
+            "British Solomon Islands Protectorate, 11 June 1893 - 7 July 1978",
+            "Guadalcanal campaign, 7 August 1942 - 9 February 1943",
+            "US Marines landed (Midnight Raid on Guadalcanal), 7 August 1942",
+            "Battles over Henderson Field, 26 August 1942 - 5 September 1942",
+            "Mosquito Bowl, 24 December 1944"
+        ],
+        "latitude": -9.42806,
+        "longitude": 160.05389
+    },
     "Panguna": {
         "country": "⚔ Papua New Guinea",
         "remarkable": [
+            "Panguna mine (cooper and gold), 1972-1989",
+            "Bougainville Civil War, 1988-1998",
             "Isoroku Yamamoto (Marshal Admiral), 1884-1943",
-            "Ambushed and Killed, 18 April 1943"
+            "Ambushed and Killed, 18 April 1943",
+            "Bougainville campaign, 1 November 1943 - 21 August 1945"
         ],
         "latitude": -6.30916543,
         "longitude": 155.491164702
@@ -5000,6 +5030,22 @@
         "latitude": -42.880556,
         "longitude": 147.325
     },
+    "Port Moresby": {
+        "country": "⚔ Papua New Guinea",
+        "remarkable": [
+            "Sir Fairfax Moresby (Admiral of the Fleet), 1786-1877",
+            "Britsh protectorate, 6 November 1844",
+            "Captain John Moresby (son) explored and named the harbour, 1873",
+            "Established, 1885",
+            "British New Guinea (Crown colony), 4 September 1888",
+            "Possession passed to Australia, 18 March 1902",
+            "Territory of Papua (Papua Act 1905), 1 September 1906",
+            "Independence day, 16 September 1975",
+            "Battle of Port Moresby, 3 February 1942 - 17 August 1943"
+        ],
+        "latitude": -9.478889,
+        "longitude": 147.149444
+    },
     "Tinian": {
         "country": "⚔ Northern Mariana Islands (United States)",
         "remarkable": [
@@ -5060,11 +5106,12 @@
         "latitude": 13.50916463,
         "longitude": 144.83499666
     },
-    "Tesendiap": {
+    "Tsendiap": {
         "country": "⚔ Papua New Guinea",
         "remarkable": [
-            "Territory of Papua (Australian territory), 1 September 1906",
-            "Independence as Papua New Guinea, 16 September 1975",
+            "German New Guinea, 1884-1914",
+            "Australian control, 17 September 1914",
+            "Independence from Australia, 16 September 1975",
             "The Phantom is a symbol for tough fighters in PNG",
             "The Ghost Who Walks",
             "Guardian of the Eastern Dark",
