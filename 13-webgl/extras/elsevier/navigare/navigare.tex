@@ -230,8 +230,9 @@ $\sec(\phi) = 1/\cos(\phi), \text{where } \phi \in [-85.051129^\circ, 85.051129^
 \end{equation}
 
 At latitude $\phi$, horizontal distances on the chart are magnified by $\sec(\phi)$ to make the meridians parallel.
-So locally, the vertical distances should be magnified by $\sec(\phi)$ also to make the projection angle-preserving~\cite{Oriel1993}
-(Figure~\ref{fig:seca}).
+So locally, the vertical distances should be magnified by $\sec(\phi)$ also (Figure~\ref{fig:seca}) to make the
+projection conformal (angle-preserving)~\cite{Oriel1993}.
+This ensures that the angles between intersecting curves are preserved, which is a key property of conformal maps.
 \begin{figure}[htbp]
     \centering
 
@@ -318,8 +319,8 @@ that measured half of a minute to approximate the speed of a ship in nautical mi
      dy &= R\ d\phi \\
      \tan(\alpha) &= dx/dy = \cos(\phi) d\theta/d\phi \\
      d\theta/d\phi &= \tan(\alpha) \sec(\phi) \\
-     \int \sec(\phi) d\phi &= 1/\tan(\alpha) \int d\theta \\
-     \tan(\alpha) \int \sec(\phi) d\phi &= (\theta - \theta_{0}) \\
+     \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= 1/\tan(\alpha) \int_{\theta_{0}}^{\theta} d\theta \\
+     \tan(\alpha) \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= (\theta - \theta_{0}) \\
      \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
      \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
      &= \theta_{0} + \tan(\alpha) \times diffMercator(\phi, \phi_{0}) \\
