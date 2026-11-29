@@ -1,20 +1,5 @@
 {
-    "Null Island": {"Port Moresby": {
-        "country": "⚔ Papua New Guinea",
-        "remarkable": [
-            "Sir Fairfax Moresby (Admiral of the Fleet), 1786-1877",
-            "Britsh protectorate, 6 November 1844",
-            "Captain John Moresby (son) explored and named the harbour, 1873",
-            "Established, 1885",
-            "British New Guinea (Crown colony), 4 September 1888",
-            "Possession passed to Australia, 18 March 1902",
-            "Territory of Papua (Papua Act 1905), 1 September 1906",
-            "Independence day, 16 September 1975",
-            "Battle of Port Moresby, 3 February 1942 - 17 August 1943"
-        ],
-        "latitude": -9.478889,
-        "longitude": 147.149444
-    },
+    "Null Island": 
         "country": "Gulf of Guinea",
         "remarkable": ["Prime Meridian and Equator intersection"],
         "latitude": 0,
@@ -4935,6 +4920,7 @@
         "country": "⚔ Solomon Islands",
         "remarkable": [
             "William Halsey Jr. (Fleet Admiral), 1882-1959",
+            "Isoroku Yamamoto (Marshal Admiral), 1884-1943",
             "Naval Battle of Guadalcanal, 12 November 1942 - 15 November 1942"
         ],
         "latitude": -10.5333312,
