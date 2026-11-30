@@ -34,7 +34,7 @@
  * {@link previousLocation previous} to the {@link currentLocation current location}.
  * Loxodrome {@link event:changeLoxodromecheckBox checkbox} must be checked in the interface.</li>
  * <br>
- * <li>Around the World in 601 <a href="../images/Bunny.mp4">Historical Figures</a>:
+ * <li>Around the World in 603 <a href="../images/Bunny.mp4">Historical Figures</a>:
  * presents a summary of each location visited by using the {@link event:keydown arrow keys} or
  * {@link event:pointerup-theCanvas clicking} on the bottom right or left
  * of the globe canvas (to advance or recede).</li>
@@ -48,9 +48,10 @@
  * for running on <a href="../images/Cape_Horn-Kurgan.png">phones</a> and
  * <a href="../images/Vladvostok.png">tablets</a>.</li>
  * <br>
- * <li> <a href="../LightingWithTextureV.html" style="color: red;">Set sail</a> <i>Navigare</i> Application!</li>
+ * <li> <a href="../LightingWithTextureV.html" style="color: red;">Set sail (run)</a> <i>Navigare</i> Application!</li>
  * <br>
- * <li>The paper: "Navigare necesse; vivere non est necesse" is available for download,
+ * <li>The paper: "Navigare necesse; vivere non est necesse"
+ * ({@link https://www.researchgate.net/publication/414579259_Navigare_necesse_vivere_non_est_necesse?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true DOI: 10.13140/RG.2.2.36489.68967}) is available for download,
  * <a href="../elsevier/navigare/navigare.pdf">single</a> or
  * <a href="../ieee/navigare/navigare.pdf">double</a> column.</li>
  * </ol>
@@ -462,7 +463,7 @@
  * or <a href="../doc/TeseKevinWeiler.pdf">radial-edge</a> data structures required in
  * {@link https://www.sciencedirect.com/science/article/abs/pii/S0010448596000668?via%3Dihub solid modeling}.
  *
- * <p><b style="font-size: 150%;">The <i>Navigare</i> application</b>: Around The World in <a href="../images/Brazil.mp4"> 601 historical figures</a>.</p>
+ * <p><b style="font-size: 150%;">The <i>Navigare</i> application</b>: Around The World in <a href="../images/Brazil.mp4"> 603 historical figures</a>.</p>
  * <p>When a child has to study history, he/she is generally not able to visualize the actual location of an event.
  * For instance, where were the locations of Thrace, Anatolia, Troy, the Parthian Empire, the Inca Empire, and Rapa Nui?</p>
  *
