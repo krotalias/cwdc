@@ -8920,18 +8920,6 @@
         "latitude": 48.8534951,
         "longitude": 2.3483915
     },
-    "Gravelines": {
-        "country": "France",
-        "remarkable": [
-            "Philip II of Spain, 1527-1598",
-            "King of Spain, 16 January 1556",
-            "Spanish Armada with 197 ships 16.000 men",
-            "Departure from Lisbon, 21 July 1588",
-            "Battle of Gravelines, 8 August 1588"
-        ],
-        "latitude": 50.98651,
-        "longitude": 2.12807
-    },
     "Barcelona": {
         "country": "Catalonia (Spain)",
         "remarkable": [
@@ -8944,6 +8932,35 @@
         ],
         "latitude": 41.38879,
         "longitude": 2.15899
+    },
+    "Gravelines": {
+        "country": "France",
+        "remarkable": [
+            "Philip II of Spain, 1527-1598",
+            "King of Spain, 16 January 1556",
+            "Spanish Armada with 197 ships 16.000 men",
+            "Departure from Lisbon, 21 July 1588",
+            "Battle of Gravelines, 8 August 1588"
+        ],
+        "latitude": 50.98651,
+        "longitude": 2.12807
+    },
+    "Palace of Versailles": {
+        "country": "France",
+        "remarkable": [
+            "Charles X of France, 1757-1836",
+            "King of France, 16 September 1824 - 2 August 1830",
+            "July Ordinances, 26 July 1830",
+            "Restrictive decrees that suspended press freedom",
+            "Dissolved the newly elected Chamber of Deputies",
+            "July Revolution (les Trois Glorieuses), 27 July 1830 - 29 July 1830",
+            "Casualties 800 Parisians and 200 soldiers",
+            "Charles X abdicated, 2 August 1830",
+            "Louis Philippe of the House of Orléans, 1773-1850",
+            "King of the French, 9 August 1830 - 24 February 1848"
+        ],
+        "latitude": 48.8047,
+        "longitude": 2.1203
     },
     "Calais": {
         "country": "⚔ France",
