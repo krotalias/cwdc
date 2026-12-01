@@ -8896,6 +8896,23 @@
         "latitude": 39.566667,
         "longitude": 2.65
     },
+    "Cauchy-à-la-Tour": {
+        "country": "⚔ France",
+        "remarkable": [
+            "Henri Philippe Benoni Omar Joseph Pétain, 1856-1951",
+            "French Army, 1876-1945",
+            "Battle of Verdun Hero, 21 February 1916 - 18 December 1916",
+            "Marshal of France, 21 November 1918",
+            "French ambassador to Spain, 9 March 1939 - 18 May 1940",
+            "Vichy France, 10 July 1940 - September 1944",
+            "Head of the French State, 11 July 1940 - 20 August 1944",
+            "Sentenced to death for treason, 15 August 1945",
+            "Commuted to life in prison, 15 August 1945 - 23 July 1951",
+            "Fortress on Île d'Yeu, 16 November 1945 - 29 June 1951"
+        ],
+        "latitude": 50.5044,
+        "longitude": 2.4525
+    },
     "Dunkirk": {
         "country": "⚔ France",
         "remarkable": ["Dunkirk evacuation, 1 June 1940 - 4 June 1940"],
