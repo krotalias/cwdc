@@ -5430,6 +5430,19 @@
         "latitude": 39.916668,
         "longitude": 116.383331
     },
+    "Xanadu": {
+        "country": "China",
+        "remarkable": [
+            "Kublai Khan (grandson of Genghis Khan), 1215-1294",
+            "Khagan of the Mongol Empire, 15 April 1260 - 18 February 1294",
+            "Proclaimed Khagan at Shangdu (summer capital), 5 May 1260",
+            "Yuan dynasty (succession of Chinese dynasties), 1271",
+            "Ruled Yuan China until his death, 18 February 1294",
+            "Marco Polo at Xanadu, 1275-1292"
+        ],
+        "latitude": 42.3598022,
+        "longitude": 116.1797731
+    },
     "Kota Kinabalu": {
         "country": "Malaysian Borneo (Malaysia)",
         "remarkable": [
@@ -8301,12 +8314,18 @@
     "Venice": {
         "country": "🎶 Italy",
         "remarkable": [
-            "Antonio Vivaldi (priest, baroque composer), 1678-1741",
             "Marco Polo, 1254-1324",
             "Departure to China with Niccolò and Maffeo, 1271",
             "Kublai Khan's palace at Xanadu, 1275",
-            "Return to Venice, 1295",
-            "The Travels of Marco Polo by Rustichello da Pisa, 1300"
+            "Second Venetian-Genoese War, 1294-1299",
+            "Escorted the Mongol princess Kokachin to Persia, 1292",
+            "Reached Venice, 1295",
+            "Captured in a naval battle by the Genoese, 1296",
+            "or in the Battle of Curzola, 7 September 1298",
+            "Treaty of Milan (ended the War of Curzola), May 1299",
+            "Went back to Venice, August 1299",
+            "The Travels of Marco Polo by Rustichello da Pisa, 1300",
+            "Antonio Vivaldi (priest, baroque composer), 1678-1741"
         ],
         "latitude": 45.4371908,
         "longitude": 12.3345898
