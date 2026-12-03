@@ -402,6 +402,9 @@
  *    <a href="../images/greenland-globe.png"><img src="../images/greenland-globe.png" height="196"></a>
  *    <a href="../images/greenland-chart.png"><img src="../images/greenland-chart.png" height="196"></a>
  *    <figcaption style="font-size: 150%;">Greenland real size and Mercator country size distortion</figcaption>
+ *    <a href="../images/Tissot_Indicatrix-900x600.png"><img src="../images/Tissot_Indicatrix-900x600.png" height="196"></a>
+ *    <a href="../images/Tissot_Indicatrix-1350x1350.png"><img src="../images/Tissot_Indicatrix-1350x1350.png" height="196"></a>
+ *    <figcaption style="font-size: 150%;">Tissot Indicatrix country size distortion</figcaption>
  * </figure>
  *
  * <p><u>As a final remark</u>, I thought it would be easier to deal with map images as textures, but I was mistaken. I tried, as long as I could,
