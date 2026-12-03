@@ -8918,7 +8918,11 @@
     },
     "Dunkirk": {
         "country": "⚔ France",
-        "remarkable": ["Dunkirk evacuation, 1 June 1940 - 4 June 1940"],
+        "remarkable": [
+            "Vice Admiral Bertram Ramsay, 1883-1945",
+            "Operation Dynamo (338K soldiers evacuated)",
+            "Dunkirk evacuation, 26 May 1940 - 4 June 1940"
+        ],
         "latitude": 51.0333332,
         "longitude": 2.3666652
     },
