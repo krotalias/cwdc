@@ -4880,7 +4880,7 @@
             "Marshall Islands Campaign, 31 January 1944 - 23 February 1944",
             "Trust Territory of the Pacific Islands (UN-US), 1947 - 25 May 1994",
             "Independence from the United States, 1 May 1979",
-            "Operation Flintlock, November 1943"
+            "Operation Flintlock, 31 January 1944"
         ],
         "latitude": 7.083333,
         "longitude": 171.383333
@@ -8036,6 +8036,19 @@
         "latitude": 41.10519,
         "longitude": 14.21269
     },
+    "Mollarella": {
+        "country": "⚔ Sicily (Italy)",
+        "remarkable": [
+            "Bernard Law Montgomery (Field Marshal), 1887-1976",
+            "George Smith Patton Jr. (General), 1885-1945",
+            "Operation Husky, 9 July 1943 - 17 August 1943",
+            "Allied invasion of Sicily (led 7th army), 10 July 1943",
+            "Capture of Palermo, 22 July 1943",
+            "Capture of Messina, 17 August 1943"
+        ],
+        "latitude": 37.10146,
+        "longitude": 13.93774
+    },
     "Monte Cassino": {
         "country": "⚔ Kingdom of Italy",
         "remarkable": [
@@ -8772,7 +8785,9 @@
         "remarkable": [
             "Battle of the Ardennes, 21 August 1914",
             "Battle of France, 10 May 1940 - 25 June 1940",
-            "Battle of the Bulge, 16 December 1944 - 25 January 1945"
+            "Battle of the Bulge, 16 December 1944 - 25 January 1945",
+            "Siege of Bastogne (101st Airborne Division), 20 - 27 December 1944",
+            "Patton's 3rd Army broke through German lines, 26 December 1944"
         ],
         "latitude": 50.25,
         "longitude": 5.666667
