@@ -52,7 +52,7 @@
 
 \begin{document}
 
-\title{Navigare necesse; vivere non est necesse*\\
+\title{Navigare Hash Globe*\\
 {\footnotesize \textsuperscript{*}
 Sailing is precise; living is not precise}
 }
@@ -97,9 +97,11 @@ This work describes \href{https://krotalias.github.io/cwdc/13-webgl/extras/Light
 an application~\cite{Navigare2026} that employs Computer Graphics to present Geomatics concepts to the general public.
 Its interface is composed of a 3D globe and a 2D map, both of which are synchronized
 to display the same location. A set of predefined
-historical sites is presented, and users can select two locations to trace a loxodrome or orthodrome
-path between them or calculate their distances.
-The application also provides information about
+historical sites is presented,
+allowing users to quickly select two locations and either trace the loxodrome or orthodrome path between them or calculate their distances.
+The interface works as a hash globe (hash map), where predefined locations are stored with their geographic coordinates and additional metadata.
+This enables efficient retrieval and visualization of location data, ensuring a seamless user experience.
+The metadata provides information about
 \href{https://krotalias.github.io/cwdc/13-webgl/extras/images/Bunny.mp4}{each historical site}, including its name, country, longitude, latitude,
 and a brief description of its significance.
 Navigare is \href{https://choosealicense.com/pt/licenses/lgpl-3.0/}{open source} and offers the following functionalities:
@@ -289,8 +291,6 @@ This ensures that the angles between intersecting curves are preserved, which is
     \caption {Mercator projection}
 \end{figure}
 
-\newpage
-\vspace{0.5cm}
 $\phi$ = latitude, $-\pi/2 < \phi < \pi/2$
 
 $\theta$ = longitude, $-\pi \leq \theta \leq \pi$
@@ -321,7 +321,8 @@ $C_{\oplus}$ = circumference of the earth
 
 \end{itemize}
 
-\vspace{0.5cm}
+%\vspace{0.5cm}
+\newpage
 \textbf{Meridional Parts~\cite{Bowditch2024}}
 
 \begin{itemize}
@@ -375,7 +376,6 @@ of the Earth's surface but are projected as if defined on a sphere.
 Misinterpreting Web Mercator for the standard Mercator during coordinate conversion
 can lead to deviations as much as 43 km on the map~\cite{stefanakis2017web} (21 km on the ground)~\cite{EPSG3857}:
 
-\newpage
 \begin{lstlisting}[
     basicstyle=\tiny, % or \small or \footnotesize etc.
 ]
@@ -459,7 +459,7 @@ for instance, stretches land sizes near the poles while keeping compass directio
 Country size changes is a problem for school classrooms if students do not understand what causes it.
 To circumvent the map distortion confusion, the flat chart should always be paired with
 a synced 3D globe, as can be seen in Figure~\ref{fig:greenland}.
-The interface I propose to tackle this problem presents a 3D view of the globe all the time so the real sizes are easily seen.
+The hash globe interface I propose to tackle this problem presents a 3D view of the globe all the time so the real sizes are easily seen.
 Every time a user clicks on the chart, the globe rotates to make the corresponding point on the globe face the viewer.
 This is accomplished by keeping a forward vector from the origin to the center of the projected sphere,
 which is the position of the Phong highlight. The position vector from the origin to the clicked point is
@@ -597,7 +597,7 @@ Dates should be preceded by a comma in the remarkable list field to be considere
     \caption{Vancouver \to \ Fredericton \\ Azimuth: 94.98\textdegree, Distance: 4,148.9 km, Lox: 4,246.1 km and city description}
     \label{fig:Vancouver}
 \end{figure}
-\newpage
+
 \section{Picking Locations}
 
 Navigare displays the location of a city as the intersection of its line of latitude (parallel) and line of longitude (meridian).
@@ -643,7 +643,7 @@ Nonetheless, the earth is an oblate spheroid, and shortest distances are geodesi
 and not straight lines on a piece of paper.
 Therefore, it is important to realize the difference between distance measurements on the plane and on a sphere.
 
-The interface I propose presents a three-dimensional view of the earth to enhance the perception of the spherical shape of our planet.
+The hash globe interface I propose presents a three-dimensional view of the earth to enhance the perception of the spherical shape of our planet.
 Furthermore, the effect of projections in shape distortion~\cite{TrueSize}, and the need of mathematical integration
 for the development of the Mercator projection - and its importance for navigation in the past - are discussed.
 The ability of associating historical events with their geographical locations sorted by dates is a
