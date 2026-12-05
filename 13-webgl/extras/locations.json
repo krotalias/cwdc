@@ -7001,6 +7001,19 @@
         "latitude": 30.45499818,
         "longitude": 32.3499986
     },
+    "Coracesium (Alanya)": {
+        "country": "Anatolia (Turkey)",
+        "remarkable": [
+            "Cilician pirates, 150 BC - 67 BC",
+            "Disrupted Mediterranean navigation, choked grain",
+            "shipments, but supplied enslaved labor to Rome",
+            "Lex Gabinia de piratis persequendis, 67 BC",
+            "Battle of Korakesion (270 x 1000 ships), 67 BC",
+            "Pompey's cleared the Mediterranean of pirates, 67-66 BC"
+        ],
+        "latitude": 36.53,
+        "longitude": 32.01
+    },
     "Damietta": {
         "country": "✝ Egypt",
         "remarkable": [
@@ -8238,6 +8251,7 @@
         "remarkable": [
             "Founded by Romulus and Remus, 21 April 753 BC",
             "Gaius Julius Caesar, 100-44 BC",
+            "Captured by Cilician pirates, 75 BC",
             "Gallic Wars, 58-50 BC",
             "Invasions of Britain, 55-54 BC",
             "Crossing the Rubicon, 10 January 49 BC",
