@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * <b style="font-size: 150%;">Summary</b> (<a href="../images/aod.mp4">"Navigare necesse; vivere non est necesse"</a> [*])
+ * <b style="font-size: 150%;">Summary</b> (<a href="../images/aod.mp4">"Navigare Hash Globe"</a> [*])
  *
  * <p>This work describes Navigare, an application that employs Computer Graphics to present Geomatics
  * concepts to the general public. Its interface is composed of a 3D globe and a 2D map, both of which are
@@ -50,7 +50,7 @@
  * <br>
  * <li> <a href="../LightingWithTextureV.html" style="color: red;">Set sail (run)</a> <i>Navigare</i> Application!</li>
  * <br>
- * <li>The paper: "Navigare necesse; vivere non est necesse"
+ * <li>The paper: "Navigare Hash Globe"
  * ({@link https://www.researchgate.net/publication/414579259_Navigare_necesse_vivere_non_est_necesse?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true DOI: 10.13140/RG.2.2.36489.68967}) is available for download,
  * <a href="../elsevier/navigare/navigare.pdf">single</a> or
  * <a href="../ieee/navigare/navigare.pdf">double</a> column.</li>
