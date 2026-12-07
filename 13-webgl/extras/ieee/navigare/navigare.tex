@@ -260,6 +260,7 @@ d & = \frac{\delta x} {\cos(\phi)} = \delta x\ \sec(\phi)
 \end{split}
 \end{equation}
 
+\newpage
 At latitude $\phi$, horizontal distances on the chart are magnified by $\sec(\phi)$ to make the meridians parallel.
 So locally, the vertical distances should be magnified by $\sec(\phi)$ also (Figure~\ref{fig:seca}) to make the
 projection conformal (angle-preserving)~\cite{Oriel1993}.
@@ -291,46 +292,39 @@ This ensures that the angles between intersecting curves are preserved, which is
     \caption {Mercator projection}
 \end{figure}
 
-$\phi$ = latitude, $-\pi/2 < \phi < \pi/2$
+\newpage
+\subsection{Mercator chart}
+A Mercator chart is a nautical map built using the Mercator projection,
+a cylindrical map projection designed so that straight lines on the chart
+correspond to courses of constant compass direction (loxodromes)~\cite{Vezie2016}.
 
-$\theta$ = longitude, $-\pi \leq \theta \leq \pi$
-
-$h(\phi)$ = vertical scale
-
-R = radius of the sphere
-
-$R_{\oplus}$ = radius of the earth
-
-$C_{\oplus}$ = circumference of the earth
+\begin{equation}
+\begin{split}
+ \phi &= \text{latitude} \\
+ \theta &= \text{longitude} \\
+ h(\phi) &= \text{vertical scale} \\
+ R & = \text{radius of the sphere} \\ \\
+ (x,y) &= M(R,\theta,\phi) \\ \\
+ h(\phi) &= \frac{dy}{d\phi} = R \sec(\phi) \\
+ x &= R\ \theta , -\pi \leq \theta \leq \pi \\
+ y &= R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)] \\
+ &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{toMercator}(\phi),\ -\pi/2 < \phi < \pi/2 \\
+ \phi &= 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi\ \implies \\
+ \phi &\in [-85.051129^\circ, 85.051129^\circ]\ \text{(square chart)}
+\end{split}
+\end{equation}
 
 \vspace{0.5cm}
-\textbf{Mercator chart~\cite{Vezie2016}}
-\begin{itemize}
-
-\item $(x,y) = M(R,\theta,\phi)$
-
-\item h(\phi) = dy/d\phi = R sec(\phi)
-
-\item $x = R\ \theta , -\pi \leq \theta \leq \pi$
-
-\item $y = R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)],$
-\item[] $-\pi/2 < \phi < \pi/2$
-
-\item $\phi = 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi$ (square chart)
-\item[] $\implies \phi \in [-85.051129^\circ, 85.051129^\circ]$
-
-\end{itemize}
-
-%\vspace{0.5cm}
-\newpage
-\textbf{Meridional Parts~\cite{Bowditch2024}}
+\subsection{Meridional Parts}
+Meridional parts (MP) quantify vertical chart lengths by scaling them relative to horizontal minute units at the equator~\cite{Bowditch2024}.
 
 \begin{itemize}
-\item Meridional parts quantify vertical chart lengths by scaling them relative to horizontal minute units at the equator
+\item $R_{\oplus}$ = radius of the earth
+\item $C_{\oplus}$ = circumference of the earth
 \item 1 Nautical Mile = one minute of longitude at the equator
 \item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407}\ \si{\km} (\num{1852} \si{\meter} or \num{6076.12} ft)
 \item $C_{\oplus}$ = 21600 nm ($C_{\oplus}/2$ = 10800 nm)
-\item 1 radian on earth $\approx (10800/\pi$) nm
+\item $R_{\oplus}$ = 1 radian on earth $\approx (10800/\pi$) nm
 \item $MP = (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
 \item $MP = toDegrees(toMercator(toRadian(\phi))) \times 60$
 \item The knot is a unit of speed equal to one nautical mile per hour, exactly \num{1.852} \si{\km\per\hour} (\num{1.15078} mi \si{\per\hour})
@@ -341,24 +335,24 @@ that measured half of a minute to approximate the speed of a ship in nautical mi
 \item[] $\approx 1 \frac{nm}{h}$
 \end{itemize}
 
-\vspace{0.5cm}
-\textbf{Loxodromes~\cite{Veness26}}
-
-\begin{itemize}
-\item $\phi$ = latitude, $-85.051129^\circ \leq \phi \leq 85.051129^\circ$
-\item $\theta$ = longitude, $-180^\circ \leq \theta \leq 180^\circ$
-\item $\alpha$ = bearing angle (clockwise in degrees from north)
-\end{itemize}
+\newpage
+\subsection{Loxodromes}
+To trace a loxodrome on a Mercator chart, it is necessary to determine the
+longitude $\theta$ as a function of latitude $\phi$ and
+the bearing angle $\alpha$~\cite{Veness26}.
 
 \begin{equation}
 \begin{split}
- \tan(90^\circ - \alpha) &= \cot(\alpha) = 1/\tan(\alpha) = dx/dy \\
+ \phi & = \text{latitude},\ -85.051129^\circ \leq \phi \leq 85.051129^\circ \\
+ \theta &= \text{longitude},\ -180^\circ \leq \theta \leq 180^\circ \\
+ \alpha &= \text{bearing angle (CW degrees from north)} \\
+ (\theta_{0}, \phi_{0}) &= \ \text{starting point} \\ \\
+ \tan(90^\circ - \alpha) &= \cot(\alpha) = 1/\tan(\alpha) = \frac{dx}{dy} \\
  dx &= R\ \cos(\phi) d\theta \\
  dy &= R\ d\phi \\
- \tan(\alpha) &= dx/dy = \cos(\phi) d\theta/d\phi \\
- d\theta/d\phi &= \tan(\alpha) \sec(\phi) \\
+ \tan(\alpha) &= \frac{dx}{dy} = \cos(\phi) \frac{d\theta}{d\phi} \\
+ \frac{d\theta}{d\phi} &= \tan(\alpha) \sec(\phi) \\
  \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= 1/\tan(\alpha) \int_{\theta_{0}}^{\theta} d\theta \\
- \tan(\alpha) \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= (\theta - \theta_{0}) \\
  \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
  \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
  &= \theta_{0} + \tan(\alpha) \times diffMercator(\phi, \phi_{0}) \\
@@ -397,12 +391,12 @@ can lead to deviations as much as 43 km on the map~\cite{stefanakis2017web} (21 
     // Ground difference (69.6517): 13.97 km
 \end{lstlisting}
 
-\vspace{0.5cm}
 Nonetheless, all formulae implemented in Navigare consider the globe as a perfect sphere.
 The only exceptions are functions
 \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html#calculateLoxodromeDistanceWGS84}{calculateLoxodromeDistanceWGS84}
 and \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html#toMercator}{toMercator}.
 
+\section{Historical Context}
 Gerardus Mercator was able to create his world map projection~\cite{Mercator1569Nova}
 in a time (1569) when there was no calculus
 (integrals, derivatives — Leibniz in 1674~\cite{Leibniz1684} and Newton in 1666~\cite{Newton1967Whiteside}) or
@@ -458,7 +452,7 @@ The real problem is being tricked by the shape of the chart. The Mercator projec
 for instance, stretches land sizes near the poles while keeping compass directions.
 Country size changes is a problem for school classrooms if students do not understand what causes it.
 To circumvent the map distortion confusion, the flat chart should always be paired with
-a synced 3D globe, as can be seen in Figure~\ref{fig:greenland}.
+a synced 3D globe, as can be seen in Figure~\ref{fig:greenland} and~\ref{fig:tissot}.
 The hash globe interface I propose to tackle this problem presents a 3D view of the globe all the time so the real sizes are easily seen.
 Every time a user clicks on the chart, the globe rotates to make the corresponding point on the globe face the viewer.
 This is accomplished by keeping a forward vector from the origin to the center of the projected sphere,
@@ -506,7 +500,7 @@ The whole process can be implemented with a few cross and dot product operations
     }%
     \subcaption {Mercator: Circles' size distortion}
     \end{subfigure}
-    \caption{Tissot Indicatrix}
+    \caption{Tissot's Indicatrix~\cite{Tissot1859}}
     \label{fig:tissot}
 \end{figure}
 
@@ -552,7 +546,7 @@ providing a curated selection of information that enhances their understanding a
 The sorting of dates uses the day, month and year of the first date of the last entry in the remarkable list field
 and BC (Before Christ) dates are sorted as negative years.
 
-\vspace{0.5cm}
+\newpage
 \noindent E.g., ``Battle of Britain, 10 July 1940 - 31 October 1940''\ is sorted using ``10 July 1940''.
 
 \begin{lstlisting}[
@@ -656,7 +650,6 @@ The interface runs on any modern web browser, and it is responsive to different 
 thus allowing users to access the application from various devices, including tablets and smartphones.
 In certain cases this may be the only way to access the application, and it is important to make it as accessible as possible.
 
-\newpage
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
 
