@@ -307,9 +307,9 @@ correspond to courses of constant compass direction (loxodromes)~\cite{Vezie2016
  (x,y) &= M(R,\theta,\phi) \\ \\
  h(\phi) &= \frac{dy}{d\phi} = R \sec(\phi) \\
  x &= R\ \theta , -\pi \leq \theta \leq \pi \\
- y &= R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)] \\
+ y(\phi) &= R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)] \\
  &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{toMercator}(\phi),\ -\pi/2 < \phi < \pi/2 \\
- \phi &= 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi\ \implies \\
+ \phi(y) &= 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi\ \implies \\
  \phi &\in [-85.051129^\circ, 85.051129^\circ]\ \text{(square chart)}
 \end{split}
 \end{equation}
@@ -322,7 +322,9 @@ Meridional parts (MP) quantify vertical chart lengths by scaling them relative t
 \item $R_{\oplus}$ = radius of the earth
 \item $C_{\oplus}$ = circumference of the earth
 \item 1 Nautical Mile = one minute of longitude at the equator
-\item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407}\ \si{\km} (\num{1852} \si{\meter} or \num{6076.12} ft)
+\item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407} \si{\km}
+\item 1 meter in 1791\footnote{One ten-millionth of the distance from the equator to the North Pole along a great circle through Paris or 10,000 km as that quarter of the Earth's polar circumference.}
+      = $10^6/(21600/4) = 1851.8518518\ \si{\meter}$ (\num{1852} \si{\meter} or \num{6076.12} ft)
 \item $C_{\oplus}$ = 21600 nm ($C_{\oplus}/2$ = 10800 nm)
 \item $R_{\oplus}$ = 1 radian on earth $\approx (10800/\pi$) nm
 \item $MP = (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
