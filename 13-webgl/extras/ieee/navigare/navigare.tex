@@ -260,7 +260,6 @@ d & = \frac{\delta x} {\cos(\phi)} = \delta x\ \sec(\phi)
 \end{split}
 \end{equation}
 
-\newpage
 At latitude $\phi$, horizontal distances on the chart are magnified by $\sec(\phi)$ to make the meridians parallel.
 So locally, the vertical distances should be magnified by $\sec(\phi)$ also (Figure~\ref{fig:seca}) to make the
 projection conformal (angle-preserving)~\cite{Oriel1993}.
@@ -282,6 +281,17 @@ This ensures that the angles between intersecting curves are preserved, which is
 
     \vspace{0.5cm}
 
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \href{https://en.wikipedia.org/wiki/Nautical_mile#/media/File:Nautic_mile_definition_v2_English.svg}{%
+        \includegraphics[width=\textwidth]{figs/Nautic_mile.png}%
+        }
+        \subcaption {Nautical mile in 1791}
+        \label{fig:nmi}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
     \begin{subfigure}[b]{0.4\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figs/mesh.png}
@@ -292,7 +302,6 @@ This ensures that the angles between intersecting curves are preserved, which is
     \caption {Mercator projection}
 \end{figure}
 
-\newpage
 \subsection{Mercator chart}
 A Mercator chart is a nautical map built using the Mercator projection,
 a cylindrical map projection designed so that straight lines on the chart
@@ -323,8 +332,8 @@ Meridional parts (MP) quantify vertical chart lengths by scaling them relative t
 \item $C_{\oplus}$ = circumference of the earth
 \item 1 Nautical Mile = one minute of longitude at the equator
 \item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407} \si{\km}
-\item 1 meter in 1791\footnote{One ten-millionth of the distance from the equator to the North Pole along a great circle through Paris or 10,000 km as that quarter of the Earth's polar circumference.}
-      = $10^6/(21600/4) = 1851.8518518\ \si{\meter}$ (\num{1852} \si{\meter} or \num{6076.12} ft)
+\item 1 nm in 1791\footnote{The meter as one ten-millionth of the distance from the equator to the North Pole along a great circle through Paris or 10,000 km as that quarter of the Earth's polar circumference.}
+      = $10^6/(21600/4) = 1851.8518518\ \si{\meter}$ (\num{1852} \si{\meter} or \num{6076.12} ft) (Figure~\ref{fig:nmi})
 \item $C_{\oplus}$ = 21600 nm ($C_{\oplus}/2$ = 10800 nm)
 \item $R_{\oplus}$ = 1 radian on earth $\approx (10800/\pi$) nm
 \item $MP = (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
