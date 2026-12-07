@@ -256,6 +256,17 @@ This ensures that the angles between intersecting curves are preserved, which is
         \label{fig:seca}
     \end{subfigure}
 
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \href{https://en.wikipedia.org/wiki/Nautical_mile#/media/File:Nautic_mile_definition_v2_English.svg}{%
+        \includegraphics[width=\textwidth]{figs/Nautic_mile.png}%
+        }
+        \subcaption {Nautical mile in 1791}
+        \label{fig:nmi}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
     \vspace{0.5cm}
 
     \begin{subfigure}[b]{0.5\textwidth}
@@ -298,7 +309,9 @@ Meridional parts (MP) quantify vertical chart lengths by scaling them relative t
 \item $R_{\oplus}$ = radius of the earth
 \item $C_{\oplus}$ = circumference of the earth
 \item 1 Nautical Mile = one minute of longitude at the equator
-\item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407}\ \si{\km} (\num{1852} \si{\meter} or \num{6076.12} ft)
+\item 1 nm = $\frac{2\pi\ R_{\oplus}}{21600}\ \si{\km} = \frac{40030}{360 \times 60}\ \si{\km}$ = \num{1.8532407}\ \si{\km}
+\item 1 nm in 1791\footnote{The meter as one ten-millionth of the distance from the equator to the North Pole along a great circle through Paris or 10,000 km as that quarter of the Earth's polar circumference.}
+      = $10^6/(21600/4) = 1851.8518518\ \si{\meter}$ (\num{1852} \si{\meter} or \num{6076.12} ft) (Figure~\ref{fig:nmi})
 \item $C_{\oplus}$ = 21600 nm ($C_{\oplus}/2$ = 10800 nm)
 \item $R_{\oplus}$ = 1 radian on earth $\approx (10800/\pi$) nm
 \item $MP = (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
@@ -319,7 +332,7 @@ the bearing angle $\alpha$~\cite{Veness26}.
     \begin{split}
      \phi & = \text{latitude},\ -85.051129^\circ \leq \phi \leq 85.051129^\circ \\
      \theta &= \text{longitude},\ -180^\circ \leq \theta \leq 180^\circ \\
-     \alpha &= \text{bearing angle (clockwise in degrees from north)} \\
+     \alpha &= \text{bearing angle (CW degrees from north)} \\
      (\theta_{0}, \phi_{0}) &= \ \text{starting point} \\ \\
      \tan(90^\circ - \alpha) &= \cot(\alpha) = 1/\tan(\alpha) = \frac{dx}{dy} \\
      dx &= R\ \cos(\phi) d\theta \\
@@ -329,7 +342,7 @@ the bearing angle $\alpha$~\cite{Veness26}.
      \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= 1/\tan(\alpha) \int_{\theta_{0}}^{\theta} d\theta \\
      \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
      \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
-     &= \theta_{0} + \tan(\alpha) \times diffMercator(\phi, \phi_{0}) \\
+     &= \theta_{0} + \tan(\alpha) \times \text{diffMercator}(\phi, \phi_{0}) \\
      &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{longitudeOnLoxodrome}(\theta_{0}, \phi_{0}, \phi, \alpha)
     \end{split}
     \end{equation}
