@@ -40,6 +40,7 @@
 \lstset{
   basicstyle=\ttfamily,
   escapechar=|,
+  escapeinside={(*}{*)},
   literate=
     {æ}{{\ae}}1
     {ø}{{\o}}1
@@ -366,7 +367,7 @@ the bearing angle $\alpha$~\cite{Veness26}.
  \int_{\phi_{0}}^{\phi} \sec(\phi) d\phi &= 1/\tan(\alpha) \int_{\theta_{0}}^{\theta} d\theta \\
  \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
  \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
- &= \theta_{0} + \tan(\alpha) \times diffMercator(\phi, \phi_{0}) \\
+ &= \theta_{0} + \tan(\alpha) \times \text{diffMercator}(\phi, \phi_{0}) \\
  &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{longitudeOnLoxodrome}(\theta_{0}, \phi_{0}, \phi, \alpha)
 \end{split}
 \end{equation}
@@ -572,6 +573,25 @@ and BC (Before Christ) dates are sorted as negative years.
         "latitude": 55.333814,
         "longitude": -3.444884
     },
+    "Paris Meridian": {
+        "country": "France",
+        "remarkable": [
+            "Paris Observatory, 1667-1671",
+            "Meridian line running through the Paris Observatory, 21 June 1667",
+            "César-François Cassini de Thury (cartographer), 1714-1784",
+            "First Director of the Observatory, 12 November 1771",
+            "Pierre Méchain (astronomer), 1744-1804",
+            "Jean-Baptiste Delambre (astronomer), 1749-1822",
+            "Surveyed the arc length Dunkirk-Barcelona, June 1792 - November 1798",
+            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)", (Figure (*\ref{fig:Dunkirk}*))
+            "Distance from the North Pole to the Equator through Paris",
+            "1 Quadrant = 5,130,740 toises",
+            "1 m = 5,130,740 / 10⁶ = 0.513074 (1 toise = 1.949 m)",
+            "Platinum standard meter bar, 22 June 1799"
+        ],
+        "latitude": 48.8051,
+        "longitude": 2.337229
+    },
     "San Francisco": {
         "country": "|⚔| California (United States)",
         "remarkable": [
@@ -595,6 +615,13 @@ Dates should be preceded by a comma in the remarkable list field to be considere
     , 10 July 1940 - 31 October 1940    (10 6 1940)
     , 2 April 1942                      (2 3 1942)
 \end{lstlisting}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/Dunkirk-Barcelona.png}
+    \caption{Dunkirk \to\ Barcelona \\ Azimuth: 180.86\textdegree, Distance: 1,075.6 km}
+    \label{fig:Dunkirk}
+\end{figure}
 
 \begin{figure}[htbp]
     \centering
