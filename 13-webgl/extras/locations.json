@@ -8973,8 +8973,27 @@
             "Operation Dynamo (338K soldiers evacuated)",
             "Dunkirk evacuation, 26 May 1940 - 4 June 1940"
         ],
-        "latitude": 51.0333332,
-        "longitude": 2.3666652
+        "latitude": 51.035556,
+        "longitude": 2.376944
+    },
+    "Paris Meridian": {
+        "country": "🔬 France",
+        "remarkable": [
+            "Paris Observatory, 1667-1671",
+            "Meridian line running through the Paris Observatory, 21 June 1667",
+            "César-François Cassini de Thury (cartographer), 1714-1784",
+            "First Director of the Observatory, 12 November 1771",
+            "Pierre Méchain (astronomer), 1744-1804",
+            "Jean-Baptiste Delambre (astronomer), 1749-1822",
+            "Surveyed the arc length Dunkirk-Barcelona, June 1792 - November 1798",
+            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)",
+            "Distance from the North Pole to the Equator through Paris",
+            "1 Quadrant = 5,130,740 toises",
+            "1 m = 5,130,740 / 10⁶ = 0.513074 (1 toise = 1.949 m)",
+            "Platinum standard meter bar, 22 June 1799"
+        ],
+        "latitude": 48.8051,
+        "longitude": 2.337229
     },
     "Paris": {
         "country": "France",
@@ -9008,8 +9027,8 @@
             "Barcelona Universal Exposition, 8 April 1888",
             "Futbol Club Barcelona, 29 November 1899"
         ],
-        "latitude": 41.38879,
-        "longitude": 2.15899
+        "latitude": 41.363333,
+        "longitude": 2.166111
     },
     "Gravelines": {
         "country": "France",
