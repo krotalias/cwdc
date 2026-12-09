@@ -3598,6 +3598,26 @@
         "latitude": -0.22,
         "longitude": -78.5125
     },
+    "Raleigh": {
+        "country": "North Carolina (United States)",
+        "remarkable": [
+            "Founded, 31 December 1792",
+            "Andrew Johnson, 1808-1875",
+            "16th U.S. Vice President, 4 March 1865 - 15 April 1865",
+            "17th U.S. President, 15 April 1865 - 4 March 1869",
+            "Lost Cause of the Confederacy (Edward A. Pollard), 1866",
+            "Civil Rights Act of 1866 (vetoed by Johnson), 9 april 1866",
+            "• Citizens are equally protected by the law",
+            "14th Amendment (39th Congress), 9 July 1868",
+            "• Citizenship Clause, 28 July 1868",
+            "▲ All persons born or naturalized in the United States",
+            "▲ and subject to the jurisdiction thereof, are citizens of",
+            "▲ the United States and of the State wherein they reside.",
+            "Congress ratified the 1866 Act, 31 May 1870"
+        ],
+        "latitude": 35.854167,
+        "longitude": -78.761944
+    },
     "Juan Fernández Islands": {
         "country": "Chile",
         "remarkable": [
