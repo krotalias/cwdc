@@ -318,7 +318,7 @@ correspond to courses of constant compass direction (loxodromes)~\cite{Vezie2016
  h(\phi) &= \frac{dy}{d\phi} = R \sec(\phi) \\
  x &= R\ \theta , -\pi \leq \theta \leq \pi \\
  y(\phi) &= R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)] \\
- &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{toMercator}(\phi),\ -\pi/2 < \phi < \pi/2 \\
+ &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{\text{toMercator}}(\phi),\ -\pi/2 < \phi < \pi/2 \\
  \phi(y) &= 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi\ \implies \\
  \phi &\in [-85.051129^\circ, 85.051129^\circ]\ \text{(square chart)}
 \end{split}
@@ -368,7 +368,7 @@ the bearing angle $\alpha$~\cite{Veness26}.
  \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
  \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
  &= \theta_{0} + \tan(\alpha) \times \text{diffMercator}(\phi, \phi_{0}) \\
- &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{longitudeOnLoxodrome}(\theta_{0}, \phi_{0}, \phi, \alpha)
+ &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{\text{longitudeOnLoxodrome}}(\theta_{0}, \phi_{0}, \phi, \alpha)
 \end{split}
 \end{equation}
 
@@ -586,7 +586,7 @@ and BC (Before Christ) dates are sorted as negative years.
             "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)", (Figure (*\ref{fig:Dunkirk}*))
             "Distance from the North Pole to the Equator through Paris",
             "1 Quadrant = 5,130,740 toises",
-            "1 m = 5,130,740 / 10⁶ = 0.513074 (1 toise = 1.949 m)",
+            "1 m = 5,130,740 / 10(*⁶*) = 0.513074 (1 toise = 1.949 m)",
             "Platinum standard meter bar, 22 June 1799"
         ],
         "latitude": 48.8051,
@@ -626,7 +626,7 @@ Dates should be preceded by a comma in the remarkable list field to be considere
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.45\textwidth]{figs/Vancouver-Fredericton.png}
-    \caption{Vancouver \to \ Fredericton \\ Azimuth: 94.98\textdegree, Distance: 4,148.9 km, Lox: 4,246.1 km and city description}
+    \caption{Vancouver \to \ Fredericton (city description)\\ Azimuth: 94.98\textdegree, Distance: 4,148.9 km, Lox: 4,246.1 km}
     \label{fig:Vancouver}
 \end{figure}
 

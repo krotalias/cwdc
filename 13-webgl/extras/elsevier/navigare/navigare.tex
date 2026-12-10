@@ -25,8 +25,9 @@
 \captionsetup[subfigure]{singlelinecheck=off}
 \setmonofont{DejaVu Sans Mono}
 \lstset{
-  basicstyle=\ttfamily,
+  basicstyle=\ttfamily \footnotesize, % or \small or \footnotesize etc.
   escapechar=|,
+  escapeinside={(*}{*)},
   literate=
     {æ}{{\ae}}1
     {ø}{{\o}}1
@@ -295,7 +296,7 @@ correspond to courses of constant compass direction (loxodromes)~\cite{Vezie2016
  h(\phi) &= \frac{dy}{d\phi} = R \sec(\phi) \\
  x &= R\ \theta , -\pi \leq \theta \leq \pi \\
  y(\phi) &= R \int_{0}^{\phi } \sec(\phi) d\phi = R\ \ln [\tan (\pi/4 + \phi/2)], -\pi/2 < \phi < \pi/2 \\
- &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{toMercator}(\phi) \\
+ &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#toMercator}{\text{toMercator}}(\phi) \\
  \phi(y) &= 2\ \tan^{-1} (e^{y/R}), -R\pi \leq y \leq R\pi\ \text{(square chart)} \implies \\
  \phi &\in [-85.051129^\circ, 85.051129^\circ]
 \end{split}
@@ -343,7 +344,7 @@ the bearing angle $\alpha$~\cite{Veness26}.
      \theta - \theta_{0} &= \int_{\phi_{0}}^{\phi} \tan(\alpha) \sec(\phi) d\phi \\
      \theta(\phi) &= \theta_{0} + \tan(\alpha)\ \ln [\frac{\tan (\frac{\pi}{4} + \frac{\phi}{2})} {\tan (\frac{\pi}{4} + \frac{\phi_{0}}{2})}] \\
      &= \theta_{0} + \tan(\alpha) \times \text{diffMercator}(\phi, \phi_{0}) \\
-     &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{longitudeOnLoxodrome}(\theta_{0}, \phi_{0}, \phi, \alpha)
+     &= \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html\#longitudeOnLoxodrome}{\text{longitudeOnLoxodrome}}(\theta_{0}, \phi_{0}, \phi, \alpha)
     \end{split}
     \end{equation}
 
@@ -450,7 +451,7 @@ The whole process can be implemented with a few cross and dot product operations
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.5\textwidth}
+    \begin{subfigure}[b]{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figs/greenland-globe.png}
         \subcaption{Greenland real size}
@@ -458,7 +459,7 @@ The whole process can be implemented with a few cross and dot product operations
 
     \hspace{0.5cm}
 
-    \begin{subfigure}[b]{0.5\textwidth}
+    \begin{subfigure}[b]{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figs/greenland-chart.png}
         \subcaption {Mercator: Greenland size distortion}
@@ -471,7 +472,7 @@ The whole process can be implemented with a few cross and dot product operations
 \begin{figure}[htbp]
      \centering
 
-    \begin{subfigure}[b]{0.5\textwidth}
+    \begin{subfigure}[b]{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figs/Tissot_Indicatrix-900x600.png}
         \subcaption{Circles' real size}
@@ -479,7 +480,7 @@ The whole process can be implemented with a few cross and dot product operations
 
     \vspace{0.5cm}
 
-    \begin{subfigure}[b]{0.5\textwidth}
+    \begin{subfigure}[b]{0.6\textwidth}
         \centering
         \href{https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_with_Tissot's_Indicatrices_of_Distortion.svg}{%
         \includegraphics[width=\textwidth]{figs/Tissot_Indicatrix-1350x1350.png}%
@@ -490,7 +491,6 @@ The whole process can be implemented with a few cross and dot product operations
     \label{fig:tissot}
 \end{figure}
 
-\newpage
 \section{The Navigare application Around The World in 600 historical figures}
 
 When a child has to study history, he/she is generally not able to visualize the actual location of an event.
@@ -558,10 +558,10 @@ and BC (Before Christ) dates are sorted as negative years.
             "Pierre Méchain (astronomer), 1744-1804",
             "Jean-Baptiste Delambre (astronomer), 1749-1822",
             "Surveyed the arc length Dunkirk-Barcelona, June 1792 - November 1798",
-            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)",
+            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)", (Figure (*\ref{fig:Dunkirk}*))
             "Distance from the North Pole to the Equator through Paris",
             "1 Quadrant = 5,130,740 toises",
-            "1 m = 5,130,740 / 10⁶ = 0.513074 (1 toise = 1.949 m)",
+            "1 m = 5,130,740 / 10(*⁶*) = 0.513074 (1 toise = 1.949 m)",
             "Platinum standard meter bar, 22 June 1799"
         ],
         "latitude": 48.8051,
@@ -581,25 +581,25 @@ and BC (Before Christ) dates are sorted as negative years.
 
 Dates should be preceded by a comma in the remarkable list field to be considered for sorting. Examples:
 
-\begin{verbatim}
+\begin{lstlisting}
     , 324                               (1 0 324)
     , 657 BC                            (1 0 -657)
     , 330-1453                          (1 0 330)
     , 10 July 1940 - 31 October 1940    (10 6 1940)
     , 2 April 1942                      (2 3 1942)
-\end{verbatim}
+\end{lstlisting}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[height=0.5\textheight]{figs/Dunkirk-Barcelona.png}
+    \includegraphics[width=0.6\textwidth]{figs/Dunkirk-Barcelona.png}
     \caption{Dunkirk \to\ Barcelona \\ Azimuth: 180.86\textdegree, Distance: 1,075.6 km, Loxodrome: 1,075.6 km}
     \label{fig:Dunkirk}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[height=0.8\textheight]{figs/Vancouver-Fredericton.png}
-    \caption{Vancouver \to\ Fredericton \\ Azimuth: 94.98\textdegree, Distance: 4,148.9 km, Loxodrome: 4,246.1 km and city description}
+    \includegraphics[width=0.6\textwidth]{figs/Vancouver-Fredericton.png}
+    \caption{Vancouver \to\ Fredericton\\ Azimuth: 94.98\textdegree, Distance: 4,148.9 km, Loxodrome: 4,246.1 km}
     \label{fig:Vancouver}
 \end{figure}
 
