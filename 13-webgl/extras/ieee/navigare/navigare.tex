@@ -9,7 +9,7 @@
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
-
+\usepackage{asapsym}
 \usepackage{array}
 \usepackage{placeins}
 \usepackage{fancyvrb}
@@ -38,9 +38,8 @@
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \lstset{
-  basicstyle=\ttfamily,
+  basicstyle=\ttfamily \tiny, % or \small or \footnotesize etc.
   escapechar=|,
-  escapeinside={(*}{*)},
   literate=
     {æ}{{\ae}}1
     {ø}{{\o}}1
@@ -382,9 +381,7 @@ of the Earth's surface but are projected as if defined on a sphere.
 Misinterpreting Web Mercator for the standard Mercator during coordinate conversion
 can lead to deviations as much as 43 km on the map~\cite{stefanakis2017web} (21 km on the ground)~\cite{EPSG3857}:
 
-\begin{lstlisting}[
-    basicstyle=\tiny, % or \small or \footnotesize etc.
-]
+\begin{lstlisting}
     const Tromsø = gpsCoordinates["Tromsø"]; // Norway
     const { latitude: lat, longitude: lon } = Tromsø;
     const rlat = toRadian(lat);
@@ -561,9 +558,7 @@ and BC (Before Christ) dates are sorted as negative years.
 \newpage
 \noindent E.g., ``Battle of Britain, 10 July 1940 - 31 October 1940''\ is sorted using ``10 July 1940''.
 
-\begin{lstlisting}[
-    basicstyle=\ttfamily \tiny, % or \small or \footnotesize etc.
-]
+\begin{lstlisting}
     "Moffat": {
         "country": "|⚔| Scotland (United Kingdom)",
         "remarkable": [
@@ -574,7 +569,7 @@ and BC (Before Christ) dates are sorted as negative years.
         "longitude": -3.444884
     },
     "Paris Meridian": {
-        "country": "France",
+        "country": "|\asapMicroscope| France",
         "remarkable": [
             "Paris Observatory, 1667-1671",
             "Meridian line running through the Paris Observatory, 21 June 1667",
@@ -583,11 +578,11 @@ and BC (Before Christ) dates are sorted as negative years.
             "Pierre Méchain (astronomer), 1744-1804",
             "Jean-Baptiste Delambre (astronomer), 1749-1822",
             "Surveyed the arc length Dunkirk-Barcelona, June 1792 - November 1798",
-            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)", (Figure (*\ref{fig:Dunkirk}*))
-            "Distance from the North Pole to the Equator through Paris",
-            "1 Quadrant = 5,130,740 toises",
-            "1 m = 5,130,740 / 10(*⁶*) = 0.513074 (1 toise = 1.949 m)",
-            "Platinum standard meter bar, 22 June 1799"
+            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)", (Figure |\ref{fig:Dunkirk}|)
+            "Crow flies North Pole - Paris - Equator = 10,002.29 km",
+            "1 Quadrant = 5,130,740 T (toises)",
+            "1 m = 5,130,740 / 10|⁶| = 0.513074 T (1 T = 1.949 m)",
+            "Platinum standard meter bar (0.2 mm shorter), 22 June 1799"
         ],
         "latitude": 48.8051,
         "longitude": 2.337229
@@ -604,11 +599,12 @@ and BC (Before Christ) dates are sorted as negative years.
     },
 \end{lstlisting}
 
-Dates should be preceded by a comma in the remarkable list field to be considered for sorting (no error checking is done). Examples:
+Dates should be preceded by a comma in the remarkable list field to be considered for sorting.
 
-\begin{lstlisting}[
-    basicstyle=\tiny, % or \small or \footnotesize etc.
-]
+\vspace {0.5cm}
+\noindent E.g., the following dates are sorted as shown in the list below:
+
+\begin{lstlisting}
     , 324                               (1 0 324)
     , 657 BC                            (1 0 -657)
     , 330-1453                          (1 0 330)
