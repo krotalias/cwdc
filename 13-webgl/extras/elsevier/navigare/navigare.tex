@@ -315,8 +315,8 @@ Meridional parts (MP) quantify vertical chart lengths by scaling them relative t
       = $10^6/(21600/4) = 1851.8518518\ \si{\meter}$ (\num{1852} \si{\meter} or \num{6076.12} ft) (Figure~\ref{fig:nmi})
 \item $C_{\oplus}$ = 21600 nm ($C_{\oplus}/2$ = 10800 nm)
 \item $R_{\oplus}$ = 1 radian on earth $\approx (10800/\pi$) nm
-\item $MP = (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
-\item $MP = toDegrees(toMercator(toRadian(\phi))) \times 60$
+\item MP $= (10800/\pi) \times \ln [\tan (\pi/4 + \phi/2)]$ minutes of arc length (not using the spheroid shape of the earth)
+\item MP = toDegrees(toMercator(toRadian$(\phi))) \times 60$
 \item The knot is a unit of speed equal to one nautical mile per hour, exactly \num{1.852} \si{\km\per\hour} \\ (\num{1.15078} mi \si{\per\hour})
 \item Captains in the 1700s tossed ropes overboard with knots spaced out at 50 ft and used a sand glass
 that measured half of a minute to approximate the speed of a ship in nautical miles per hour
@@ -434,6 +434,7 @@ but possess a sigmoid shape~\cite{lapaine2025new}, rendering them unusable for n
     \label{fig:sigmoid}
 \end{figure}
 
+\section {Hash Globe Interface}
 All projection types involve some kind of distortion, which is not a problem per se.
 The real problem is being tricked by the shape of the chart. The Mercator projection,
 for instance, stretches land sizes near the poles while keeping compass directions.
@@ -666,9 +667,15 @@ Nonetheless, the earth is an oblate spheroid, and shortest distances are geodesi
 and not straight lines on a piece of paper.
 Therefore, it is important to realize the difference between distance measurements on the plane and on a sphere.
 
-The hash globe interface I propose presents a three-dimensional view of the earth to enhance the perception of the spherical shape of our planet.
+Navigare is designed to serve as a Geomatics (geoespacial sciences) and mapping tool.
+It allows users to visualize complex cartographic and mathematical concepts directly on a digital platform.
+Its main contribution is a user-friendly interface, which presents a three-dimensional view of the Earth
+synchronized with a 2D-chart to enhance the perception of the spherical shape of our planet.
+For example, when a user selects a location on the 2D chart, the corresponding point on the 3D globe rotates into view,
+allowing users to immediately grasp the spatial relationship and real-world positioning of the selected location.
+
 Furthermore, the effect of projections in shape distortion~\cite{TrueSize}, and the need of mathematical integration
-for the development of the Mercator projection - and its importance for navigation in the past - are discussed.
+for the development of the Mercator projection - and its importance for navigation in the past - are also discussed.
 The ability of associating historical events with their geographical locations sorted by dates is a
 powerful mechanism for learning and understanding history in a more engaging and interactive way.
 
