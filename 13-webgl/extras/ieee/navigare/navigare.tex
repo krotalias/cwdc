@@ -509,6 +509,16 @@ The whole process can be implemented with a few cross and dot product operations
     }%
     \subcaption {Mercator: Circles' size distortion}
     \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \href{https://commons.wikimedia.org/wiki/File:Tissot_indicatrix_world_map_equirectangular_proj.svg}{%
+        \includegraphics[width=\textwidth]{figs/Tissot_Indicatrix-1350x675.png}%
+        }%
+        \subcaption {Equirectangular: Circles' size distortion}
+    \end{subfigure}
     \caption{Tissot's Indicatrix~\cite{Tissot1859}}
     \label{fig:tissot}
 \end{figure}
@@ -559,6 +569,7 @@ one ten-millionth of this distance. As a matter of fact, Navigare displays the e
 The sorting of dates uses the day, month and year of the first date of the last entry in the remarkable list field
 and BC (Before Christ) dates are sorted as negative years.
 
+\vspace{0.5cm}
 \noindent E.g., ``Battle of Britain, 10 July 1940 - 31 October 1940''\ is sorted using ``10 July 1940''.
 
 \begin{lstlisting}
@@ -629,6 +640,7 @@ Dates should be preceded by a comma in the remarkable list field to be considere
     \label{fig:Vancouver}
 \end{figure}
 
+\newpage
 \section{Picking Locations}
 
 Navigare displays the location of a city as the intersection of its line of latitude (parallel) and line of longitude (meridian).
