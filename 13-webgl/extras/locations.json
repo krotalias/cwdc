@@ -1829,7 +1829,7 @@
     "Titanic": {
         "country": "North Atlantic (International Waters)",
         "remarkable": [
-            "RMS Titanic Maiden voyage (1317 passengers), 10 April 1912",
+            "RMS Titanic Maiden voyage (1317/816† passengers), 10 April 1912",
             "White Star Line (J.P. Morgan and Joseph Bruce Ismay)",
             "Southampton (UK) to New York City (US)",
             "Sunk speed 21 knots (39 km/h), water temperature -2°C, 15 April 1912",
@@ -1966,7 +1966,7 @@
             "Joaquim de Andrade Neves, 1807-1869",
             "Baron of Triunfo (General), 19 October 1867",
             "Maria Adelaide Andrade Neves Meireles, 1838-1929",
-            "Baroness of Triunfo, who atracted the affection",
+            "Baroness of Triunfo, who attracted the affection",
             "of Silveira Martins and Deodoro da Fonseca (married)",
             "Pivot of the political intrigues that led to the fall of the Empire",
             "Gaspar da Silveira Martins, 1835-1901",
@@ -3351,6 +3351,18 @@
         "latitude": 40.358244,
         "longitude": -74.666728
     },
+    "Nazca lines": {
+        "country": "Pampas de Jumana (Peru)",
+        "remarkable": [
+            "Lines created, 500 BC - 500 AD",
+            "Paracas phase, 400 BC - 200 BC",
+            "Nazca phase, 200 BC - 500 AD",
+            "UNESCO World Heritage Site, 1994",
+            "Pedro Cieza de León (trail markers), 1553"
+        ],
+        "latitude": -14.6975,
+        "longitude": -75.135
+    },
     "Otawa": {
         "country": "Ontario (Canada)",
         "remarkable": [
@@ -3639,6 +3651,16 @@
         ],
         "latitude": -33.641389,
         "longitude": -78.841111
+    },
+    "Moche": {
+        "country": "Trujillo (Peru)",
+        "remarkable": [
+            "Moche culture, 100-800",
+            "Super El Niño (Moche demise), 563-594",
+            "Max Uhle (1st to excavate a Moche site), 1899-1900"
+        ],
+        "latitude": -8.170617,
+        "longitude": -79.009431
     },
     "Staunton": {
         "country": "🏆 Virginia (United States)",
@@ -5556,7 +5578,7 @@
         "country": "China-Portugal",
         "remarkable": [
             "Luso-Chinese agreement, 24 June 1554",
-            "Battle of Macau (againts the Dutch), 24 June 1622",
+            "Battle of Macau (against the Dutch), 24 June 1622",
             "Portuguese Treaty of Peking (perpetual rights), 1 December 1887",
             "Handover to China, 20 December 1999",
             "UNESCO World Heritage Site, 2005",
@@ -6560,6 +6582,15 @@
         "latitude": 40.65,
         "longitude": 35.833056
     },
+    "Borodino": {
+        "country": "Moscow Oblast (Russia)",
+        "remarkable": [
+            "Battle of Borodino, 7 September 1812",
+            "Napoleon took Moscow, 14 September 1812 - 19 October 1812"
+        ],
+        "latitude": 55.533333,
+        "longitude": 35.816667
+    },
     "Kibbutz Degania Alef": {
         "country": "Ottoman Empire (Israel)",
         "remarkable": [
@@ -7021,6 +7052,23 @@
         "latitude": 30.45499818,
         "longitude": 32.3499986
     },
+    "Smolensk": {
+        "country": "Smolensk Oblast (Russia)",
+        "remarkable": [
+            "First mentioned, 863",
+            "Grand Duchy of Lithuania, 1404",
+            "Smolensk Voivodeship (Lithuania), 1508-1514",
+            "Passed to Russia (Muscovite-Lithuanian Wars), 1514",
+            "Polish-Lithuanian Commonwealth, 1611",
+            "Part of Russia again (Russo-Polish War), 1654",
+            "Leo Tolstoy mentioned it in War and Peace, 1869",
+            "Captured by the Germans, 16 July 1941",
+            "Second Battle of Smolensk (liberated), 25 September 1943",
+            "Napoleon entered the city (30K casualties), 16 August 1812"
+        ],
+        "latitude": 54.782778,
+        "longitude": 32.045278
+    },
     "Coracesium (Alanya)": {
         "country": "Anatolia (Turkey)",
         "remarkable": [
@@ -7154,6 +7202,22 @@
         ],
         "latitude": 31.439722,
         "longitude": 30.389444
+    },
+    "Winter Palace": {
+        "country": "Saint Petersburg (Russia)",
+        "remarkable": [
+            "Official residence of the House of Romanov, 1732-1917",
+            "Alexander I of Russia, 1777-1825",
+            "Emperor of Russia, 23 March 1801 - 1 December 1825",
+            "War of the Third Coalition against Napoleon, 1805-1806",
+            "Treaty of Tilsit (alliance with Napoleon), 1807)",
+            "Took Finland from Sweden, 1809",
+            "Napoleon's invasion of Russia, 24 June 1812 - 14 December 1812",
+            "War of the Sixth Coalition, December 1812 - May 1814",
+            "Holy Alliance, 27 September 1815"
+        ],
+        "latitude": 59.9404,
+        "longitude": 30.3139
     },
     "Leningrad (Saint Petersburg)": {
         "country": "⚔ Leningrad Oblast (Russia)",
@@ -7423,6 +7487,23 @@
         "latitude": 40.2,
         "longitude": 26.4
     },
+    "Smorgonie (Smarhon)": {
+        "country": "Grodno Region (Belarus, Russia)",
+        "remarkable": [
+            "Founded, 2 October 1503",
+            "Acquired by the Russian Empire, 1795",
+            "3rd Partition of Poland, 24 October 1795",
+            "Napoleon returned to Paris in a sled, 5 December 1812",
+            "Surviving army 120K men and 40K horses, 14 December 1812",
+            "Overall toll 1M casualties",
+            "Charles Joseph Minard's flow map, 1869",
+            "• 422K men crossed the Neman River, 24 June 1812",
+            "• 100K reached Moscow, 14 September 1812",
+            "• 10K returned to the river, 14 December 1812"
+        ],
+        "latitude": 54.483611,
+        "longitude": 26.4
+    },
     "Heraklion": {
         "country": "⚔ Crete (Greece)",
         "remarkable": [
@@ -7480,6 +7561,23 @@
         ],
         "latitude": 38.153333,
         "longitude": 23.961944
+    },
+    "Kaunas": {
+        "country": "Lithuania, Russia",
+        "remarkable": [
+            "Granted city rights, 1408",
+            "Taken over by the Russian Empire, 1795",
+            "Part of Vilna Governorate, 1795-1918",
+            "Napoleon arrived at Nemunas River, 23 June 1812",
+            "Grande Armée of 450K men and 150K horses, 24 June 1812",
+            "6th Polish cavalry regiment",
+            "Devasteed by Napoleon two times:",
+            "• Arrival, 24 June 1812",
+            "• Retreat, 7 December 1812",
+            "Napoleon's Hill (Pajesys Hill Fort Mound), 23 June 1812"
+        ],
+        "latitude": 54.8611,
+        "longitude": 23.928
     },
     "Stagira": {
         "country": "🔬 Chalcidian League (Greece)",
@@ -9019,7 +9117,7 @@
     "Paris": {
         "country": "France",
         "remarkable": [
-            "Napolean, 1769-1821",
+            "Napoleon Bonaparte, 1769-1821",
             "Bastille fall, 14 July 1789",
             "French First Republic, 21 September 1792 - 18 May 1804",
             "Crowned Emperor, 2 December 1804",
