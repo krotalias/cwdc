@@ -7549,6 +7549,19 @@
         "latitude": 46.22141,
         "longitude": 24.79279
     },
+    "Tallinn (Reval)": {
+        "country": "Baltic states (Estonia)",
+        "remarkable": [
+            "Lübeck town rights by the king of Denmark, 1248",
+            "Declaration of Independence, 24 February 1918",
+            "Annexed into the USSR, 6 August 1940",
+            "Restored independence, 20 August 1991",
+            "UNESCO World Heritage Site, 1997",
+            "Joined NATO and the European Union, 29 March 2004"
+        ],
+        "latitude": 59.437222,
+        "longitude": 24.745278
+    },
     "Marathon": {
         "country": "Greece",
         "remarkable": [
@@ -7563,7 +7576,7 @@
         "longitude": 23.961944
     },
     "Kaunas": {
-        "country": "Lithuania, Russia",
+        "country": "Baltic states (Lithuania, Russia)",
         "remarkable": [
             "Granted city rights, 1408",
             "Taken over by the Russian Empire, 1795",
