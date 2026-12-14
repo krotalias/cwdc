@@ -174,8 +174,8 @@ The astrolabe measured the altitude of the sun at noon or the altitude of a star
 The sextant was used to measure the angle between a celestial object and the horizon.
 Both tools allowed sailors to determine their latitude with reasonable accuracy.
 However, determining longitude remained a challenge until the development of accurate marine chronometers in the 18th century.
-The navigation sextant invented in 1731 independently by John Hadley~\cite{Hadley1723}
-and Thomas Godfrey~\cite{LindaHall2023} was used to measure the angle between a celestial object and the horizon.
+The navigation sextant invented in 1731 independently by John Hadley~\cite{Hadley1731}
+and Thomas Godfrey~\cite{Long1931} was used to measure the angle between a celestial object and the horizon.
 It was a crucial tool for determining latitude at sea, allowing sailors to calculate their position north or south of the equator.
 By measuring the angle of the sun at noon or the angle of a star at night, navigators could determine their latitude with reasonable accuracy.
 
@@ -515,7 +515,8 @@ For instance, where were the locations of Thrace, Anatolia, Troy, the Parthian E
 Therefore, it is important to present in a graphical way, the connection between historical events in time and space,
 and Navigare is an adequate application for accomplishing this goal.
 However, how Navigare is implemented is not the main point. For not using any npm packages or bundlers,
-Navigare sticks only with HTML, CSS, JavaScript, and WebGL, plus some packages, including three.js~\cite{three.js}.
+Navigare sticks only with HTML, CSS, JavaScript, WebGL and geometrical models from
+two packages~\cite{three.js}~\cite{eck2023introduction}.
 
 The concepts applied in the implementation rely on Linear Algebra for spatial transformations~\cite{Hefferon2021},
 Computer Graphics for rendering theory and pipelines~\cite{eck2023introduction},
@@ -526,10 +527,8 @@ deeper appreciation for the artistic and technical aspects of graphics programmi
 By focusing on foundational principles, students are encouraged to explore beyond the surface and engage with
 the creative possibilities that computer graphics offers.
 
-Of course, Navigare could have been implemented using a package such as three.js only,
-although \href{https://threejs.org/docs/#OrbitControls}{OrbitControls} does not provide the flexibility needed to build the interface.
-Nonetheless, exploring alternative libraries and frameworks could provide additional tools and features
-that enhance the user experience and streamline development.
+The advantages of using WebGL for graphics programming are numerous, including greater flexibility in building interfaces.
+Nonetheless, Navigare has evaluated alternative libraries and frameworks that could enhance the user experience and streamline development.
 Ultimately, the goal is to create an environment where students feel empowered to experiment and innovate,
 pushing the boundaries of what they can achieve in graphics programming.
 
