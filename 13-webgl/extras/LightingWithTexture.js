@@ -34,7 +34,7 @@
  * {@link previousLocation previous} to the {@link currentLocation current location}.
  * Loxodrome {@link event:changeLoxodromecheckBox checkbox} must be checked in the interface.</li>
  * <br>
- * <li>Around the World in 610 <a href="../images/Bunny.mp4">Historical Figures</a>:
+ * <li>Around the World in 618 <a href="../images/Bunny.mp4">Historical Figures</a>:
  * presents a summary of each location visited by using the {@link event:keydown arrow keys} or
  * {@link event:pointerup-theCanvas clicking} on the bottom right or left
  * of the globe canvas (to advance or recede).</li>
@@ -51,7 +51,7 @@
  * <li> <a href="../LightingWithTextureV.html" style="color: red;">Set sail (run)</a> <i>Navigare</i> Application!</li>
  * <br>
  * <li>The paper: "Navigare Hash Globe"
- * ({@link https://www.researchgate.net/publication/414579259_Navigare_necesse_vivere_non_est_necesse?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true DOI: 10.13140/RG.2.2.36489.68967}) is available for download,
+ * ({@link https://www.researchgate.net/publication/414579259_Navigare_Hash_Globe?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true}) is available for download,
  * <a href="../elsevier/navigare/navigare.pdf">single</a> or
  * <a href="../ieee/navigare/navigare.pdf">double</a> column.</li>
  * </ol>
@@ -404,7 +404,8 @@
  *    <figcaption style="font-size: 150%;">Greenland real size and Mercator country size distortion</figcaption>
  *    <a href="../images/Tissot_Indicatrix-900x600.png"><img src="../images/Tissot_Indicatrix-900x600.png" height="196"></a>
  *    <a href="../images/Tissot_Indicatrix-1350x1350.png"><img src="../images/Tissot_Indicatrix-1350x1350.png" height="196"></a>
- *    <figcaption style="font-size: 150%;">Tissot Indicatrix country size distortion</figcaption>
+ *    <a href="../images/Tissot_Indicatrix-1350x675.png"><img src="../images/Tissot_Indicatrix-1350x675.png" height="196"></a>
+ *    <figcaption style="font-size: 150%;">Tissot's Indicatrix circle size distortion</figcaption>
  * </figure>
  *
  * <p><u>As a final remark</u>, I thought it would be easier to deal with map images as textures, but I was mistaken. I tried, as long as I could,
@@ -466,7 +467,7 @@
  * or <a href="../doc/TeseKevinWeiler.pdf">radial-edge</a> data structures required in
  * {@link https://www.sciencedirect.com/science/article/abs/pii/S0010448596000668?via%3Dihub solid modeling}.
  *
- * <p><b style="font-size: 150%;">The <i>Navigare</i> application</b>: Around The World in <a href="../images/Brazil.mp4"> 610 historical figures</a>.</p>
+ * <p><b style="font-size: 150%;">The <i>Navigare</i> application</b>: Around The World in <a href="../images/Brazil.mp4"> 618 historical figures</a>.</p>
  * <p>When a child has to study history, he/she is generally not able to visualize the actual location of an event.
  * For instance, where were the locations of Thrace, Anatolia, Troy, the Parthian Empire, the Inca Empire, and Rapa Nui?</p>
  *
@@ -1284,13 +1285,14 @@ const wgs84 = (lat) => {
  * Latitude is {@link clamp clamped} to the range of [-maxLatitude, {@link maxLatitude}]
  * to avoid singularities at the poles.
  * <ul>
- *  <li> φ = lat, -π/2 ≤ φ ≤ π/2</li>
- *  <li> y = ln [tan (π/4 + φ/2)], -π ≤ y ≤ π</li>
+ *  <li> φ = lat, -π/2 < φ < π/2</li>
+ *  <li> y(φ) = ln [tan (π/4 + φ/2)]</li>
+ *  <li> -π ≤ y ≤ π for a square chart, -85.0511287798066 ≤ φ ≤ 85.0511287798066</li>
  *  or
  *  <li> e = 0.0818191908426, eccentricity of the WGS 84 reference ellipsoid</li>
  *  <li> y = ln [tan (π/4 + φ/2) * ((1 − e * sin(φ)) / (1 + e * sin(φ))) <sup>e/2</sup>], -π ≤ y ≤ π</li>
  * </ul>
- * @param {Number} lat latitude in radians ∈ [-π/2, π/2].
+ * @param {Number} lat latitude in radians ∈ (-π/2, π/2).
  * @param {Boolean} wgs whether to apply the {@link wgs84} ellipsoidal model.
  * @returns {Number} Mercator latitude coordinate ∈ [-π, π].
  * @see {@link module:polyhedron.spherical2Mercator spherical2Mercator}
