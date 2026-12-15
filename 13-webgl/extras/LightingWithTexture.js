@@ -51,7 +51,7 @@
  * <li> <a href="../LightingWithTextureV.html" style="color: red;">Set sail (run)</a> <i>Navigare</i> Application!</li>
  * <br>
  * <li>The paper: "Navigare Hash Globe"
- * ({@link https://www.researchgate.net/publication/414579259_Navigare_Hash_Globe?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true}) is available for download,
+ * ({@link https://www.researchgate.net/publication/414579259_Navigare_Hash_Globe?channel=doi&linkId=6b0aae308f60e3402e17350e&showFulltext=true DOI: 10.13140/RG.2.2.36489.68967}) is available for download,
  * <a href="../elsevier/navigare/navigare.pdf">single</a> or
  * <a href="../ieee/navigare/navigare.pdf">double</a> column.</li>
  * </ol>
