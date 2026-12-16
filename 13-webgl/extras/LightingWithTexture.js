@@ -18,6 +18,11 @@
  * {@link https://web.engr.oregonstate.edu/~mjb/cs550/PDFs/TextureMapping.4pp.pdf texture mapping}
  * written in {@link http://vanilla-js.com/ Vanilla JavaScript} and {@link https://get.webgl.org/ WebGL}.</li>
  * <br>
+ * <li>Dual-View Synchronization: It utilizes WebGL to
+ * manage a 3D globe view while simultaneously maintaining a 2D Mercator
+ * or Equirectangular projection map. Actions taken on either interface update the
+ * other instantly using shared coordinate states.</li>
+ * <br>
  * <li>Auto Rotation: {@link https://dominicplein.medium.com/extrinsic-intrinsic-rotation-do-i-multiply-from-right-or-left-357c38c1abfd intrinsic} (around local axes)
  * or {@link https://www.mauriciopoppe.com/notes/computer-graphics/transformation-matrices/rotation/euler-angles/ extrinsic} (around global axes);
  * around <b>X</b>-axis, <b>Y</b>-axis (parallel), <b>Z</b>-axis or
@@ -163,7 +168,7 @@
  * if the user has not interacted using the {@link http://courses.cms.caltech.edu/cs171/assignments/hw3/hw3-notes/notes-hw3.html#NotesSection2 Arcball}.
  * If {@link https://www.php.net PHP} is running on the {@link https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server HTTP server},
  * then any image file in directory <a href="/cwdc/13-webgl/extras/textures">textures</a>
- * will be available in the {@link readFileNames menu}. Otherwise, sorry {@link https://pages.github.com GitHub pages},
+ * will be available in the {@link readFileNames menu}. Otherwise ({@link https://pages.github.com GitHub pages}),
  * only the images listed in the HTML file.<p>
  *
  * <figure>
@@ -212,6 +217,9 @@
  *  <div style="height: 196px; margin-bottom: 40px;">
  *    <a href="../images/globe_lat_long.png"><img src="../images/globe_lat_long.png" height="196"></a>
  *  </div>
+ * *  <div style="height: 196px; margin-bottom: 40px;">
+ *    <a href="../images/Nautic_mile.png"><img src="../images/Nautic_mile.png" height="196"></a>
+ *  </div>
  *
  *  <div style="height: 320px; margin-bottom: 80px;">
  *  <figure>
@@ -223,32 +231,45 @@
  * </div>
  *
  * <ul>
+ *  <li> δθ = δx </li>
+ *  <li>R cos(φ) / R = δx / d  ⇒ d = δx / cos(φ) = δx sec(φ) </li>
+ * <br>
+ *  -------- {@link module:polyhedron.spherical2Mercator Mercator chart} --------
+ *
+ *  <p>A Mercator chart is a nautical map built using the
+ *  Mercator projection, a cylindrical map projection designed
+ *  so that straight lines on the chart correspond to courses
+ *  of constant compass direction (loxodromes).</p>
+ *
  *  <li> φ = latitude </li>
  *  <li> θ = longitude </li>
  *  <li> h(φ) = vertical scale</li>
  *  <li> R = radius of the sphere</li>
- *  <li> C<sub>♁</sub> = circumference of the earth</li>
- *  <li> δθ = δx </li>
- *  <li>R cos(φ) / R = δx / d  ⇒ d = δx / cos(φ) = δx sec(φ) </li>
- *  -------- {@link module:polyhedron.spherical2Mercator on the Mercator chart} --------
+ *  <li style="list-style-type: none;"> &nbsp; </li>
  *  <li>(x,y) = M(R,θ,φ)
+ *  <li style="list-style-type: none;"> &nbsp; </li>
  *  <li>h(φ) = dy/dφ = R sec(φ)</li>
  *  <li>x = R θ, -π ≤ θ ≤ π </li>
  *  <li>
  *    <span style="display: inline-flex;">
- *      y = R ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;">
+ *      y(φ) = R ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;">
  *                <sup>φ</sup> <sub>0</sub>
  *              </span>sec(φ) dφ = R ln [tan (π/4 + φ/2)], -π/2 < φ < π/2
  *    </span>
  *  </li>
  *  <li>For a square Mercator chart, -π ≤ y ≤ π ⇒ φ ∈ [-85.051129°, 85.051129°]</li>
- *  <li>φ = 2 tan<sup>-1</sup> (e<sup>y/R</sup>) - π/2, -π ≤ y ≤ π → -85.051129° ≤ φ ≤ 85.051129° </li>
+ *  <li>φ(y) = 2 tan<sup>-1</sup> (e<sup>y/R</sup>) - π/2, -π ≤ y ≤ π → -85.051129° ≤ φ ≤ 85.051129° </li>
+ *  <br>
  *   -------- {@link meridionalParts Meridional Parts} --------
- *  <li>Meridional parts quantify vertical chart lengths by scaling them relative to horizontal minute units at the equator</li>
+ *  <p>Meridional parts quantify vertical chart lengths by scaling them relative to
+ *  horizontal minute units at the equator.</p>
+ *  <li> R<sub>♁</sub> = {@link earthRadius radius of the earth}</li>
+ *  <li> C<sub>♁</sub> = circumference of the earth</li>
  *  <li>1 {@link toNauticalMiles Nautical Mile} = one minute of longitude at the equator</li>
- *  <li>1 nm =  2 π {@link earthRadius} Km / 21600 = 40030 km / 360 / 60 = 1.8532407 km (1,852 m or 6,076.12 ft )</li>
+ *  <li>1 nm =  2 π R<sub>♁</sub> Km / 21600 = 40030 km / 360 / 60 = 1.8532407 km
+ *  <li>1 nm in 1791 = 10⁶/(21600/4) = 1851.8518518 m (1852 m or 6076.12 ft)</li>
  *  <li>C<sub>♁</sub> = 21600 nm (C<sub>♁</sub>/2 = 10800 nm)</li>
- *  <li> 1 radian on earth ≈ (10800/π) nm</li>
+ *  <li>R<sub>♁</sub> = 1 radian on earth ≈ (10800/π) nm</li>
  *  <li>{@link getAzimuthAndLoxodromeDistance MP} = (10800/π) * ln [tan (π/4 + φ/2)] minutes of arc length (not using the
  *      {@link https://www.youtube.com/watch?v=C43EqeXBxRs spheroid shape} of the earth)</li>
  *  <li>{@link meridionalParts MP} = {@link toDegrees}({@link toMercator}({@link toRadian}(φ))) * 60</li>
@@ -259,16 +280,33 @@
  *    and used a sand glass that measured half of a minute to approximate the speed
  *    of a ship in nautical miles per hour</li>
  *  <li>50 ft / 0.5 min = 100 ft / 1 min × 1 nm / 6076 ft × 60 min / h = 0.9875 ≈ 1 nm / h </li>
- *  -------- {@link longitudeOnLoxodrome loxodromes} --------
+ * <br>
+ *  -------- {@link longitudeOnLoxodrome Loxodromes} --------
+ *  <p>To trace a loxodrome on a Mercator chart, it is necessary
+ *  to determine the longitude θ as a function of latitude φ and
+ *  the bearing angle α.</p>
  *  <li> φ = latitude  </li>
  *  <li> θ = longitude </li>
- *  <li>α = {@link bearingAngle bearing angle} (measured clockwise in degrees from north)</li>
+ *  <li>α = {@link bearingAngle bearing angle} (CW in degrees from north)</li>
+ *  <li>(θ<sub>0</sub>, φ<sub>0</sub>) = starting point</li>
+ *  <li style="list-style-type: none;"> &nbsp; </li>
  *  <li>tan(90° - α) = cot(α) = 1/tan(α) = dx/dy </li>
  *  <li>dx = R cos(φ) dθ </li>
  *  <li>dy = R dφ</li>
  *  <li>tan(α) = dx/dy = cos(φ) dθ/dφ </li>
  *  <li>dθ/dφ  = tan(α) sec(φ) </li>
- *  <li>∫sec(φ) dφ = 1/tan(α) ∫dθ ⇒ tan(α) ∫sec(φ) dφ = (θ - θ<sub>0</sub>)
+ *  <li><span style="display: inline-flex;">
+ *     ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;">
+ *         <sup>φ</sup> <sub>φ<sub>0</sub></sub>
+ *       </span> sec(φ)
+ *   </span>
+ *   dφ = 1/tan(α)
+ *   <span style="display: inline-flex;">
+ *     ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;">
+ *         <sup>θ</sup> <sub>θ<sub>0</sub></sub>
+ *       </span> dθ
+ *   </span>
+ * ⇒ tan(α) ∫sec(φ) dφ = (θ - θ<sub>0</sub>)
  *  <li>(θ - θ<sub>0</sub>) =
  *   <span style="display: inline-flex;">
  *     ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;">
@@ -277,7 +315,7 @@
  *   </span>
  *  </li>
  *  <li>θ(φ) = θ<sub>0</sub> + tan(α) ln [tan (π/4 + φ/2) / tan (π/4 + φ<sub>0</sub>/2)] = θ<sub>0</sub> + tan(α) * {@link diffMercator}(φ, φ<sub>0</sub>)</li>
- *  <li>θ(φ) = {@link longitudeOnLoxodrome}(φ<sub>0</sub>, φ, α) </li>
+ *  <li>θ(φ) = {@link longitudeOnLoxodrome}(θ<sub>0</sub>, φ<sub>0</sub>, φ, α) </li>
  * </ul>
  *
  * <p>The {@link https://en.wikipedia.org/wiki/Web_Mercator_projection Web Mercator}
@@ -319,7 +357,9 @@
  * Nonetheless, all formulae implemented in <i>Navigare</i> consider the globe as a perfect sphere.
  * The only exception is function {@link calculateLoxodromeDistanceWGS84}.</p>
  *
- * <p>It is impressive how {@link https://en.wikipedia.org/wiki/Gerardus_Mercator Gerardus Mercator} was able to create such a projection in a
+ * <p><b style="font-size: 150%;">Historical Context</b></p>
+ * <p>{@link https://en.wikipedia.org/wiki/Gerardus_Mercator Gerardus Mercator} was able to create
+ * his world map projection in a
  * {@link https://personal.math.ubc.ca/~israel/m103/mercator/mercator.html time} (1569) when there was no
  * calculus (integrals, derivatives — {@link https://en.wikipedia.org/wiki/History_of_calculus Leibniz} in 1674
  * and {@link https://en.wikipedia.org/wiki/Isaac_Newton Isaac Newton} in 1666) or even logarithm tables
@@ -381,6 +421,7 @@
  *      <figcaption style="font-size: 150%">Loxodrome (magenta) is a sigmoid (S-shaped curve) <br> in the equirectangular projection</figcaption>
  * </figure>
  *
+ * <p><b style="font-size: 150%;">Hash Globe Interface</b></p>
  * <p>All projection types involve some kind of distortion, which is not a problem per se. The real problem is being
  * tricked by the shape of the chart. The Mercator projection, for instance, stretches land sizes near the poles while keeping
  * compass directions. {@link https://thetruesize.com/ Country size changes} is a problem
@@ -388,15 +429,15 @@
  * if students do not understand what causes it.
  * To circumvent the map distortion confusion, the flat chart should always be paired with a synced 3D globe.</p>
  *
- * The interface I propose to tackle this problem presents a 3D view of the globe all the time so the real sizes are easily seen.
+ * The hash globe interface I propose to tackle this problem presents a 3D view of the globe all the time so the real sizes are easily seen.
  * Every time a user clicks on the chart, the globe rotates to make the corresponding point on the globe face the viewer. This is
  * accomplished by keeping a forward vector from the origin to the center of the projected sphere, which is the position of the Phong highlight.
  * The position vector from the origin to the clicked point is then just rotated to become the new {@link rotateModelTowardsCamera forward vector}.
  *
  * However, the north (Y-axis) also rotates, and the globe can be positioned in a non-conventional way, for example,
  * "{@link https://en.wikipedia.org/wiki/The_World_Turned_Upside_Down_(sculpture) upside-down.}"
- * A {@link setYUp second rotation} around the new forward vector can reset the north vector appropriately. It is amazing what we can do with
- * a few cross and dot product operations.
+ * A {@link setYUp second rotation} around the new forward vector can reset the north vector appropriately.
+ * The whole process can be implemented with a few cross and dot product operations.
  *
  * <figure>
  *    <a href="../images/greenland-globe.png"><img src="../images/greenland-globe.png" height="196"></a>
@@ -408,6 +449,7 @@
  *    <figcaption style="font-size: 150%;">Tissot's Indicatrix circle size distortion</figcaption>
  * </figure>
  *
+ * <p><b style="font-size: 150%;">Geometrical Models</b></p>
  * <p><u>As a final remark</u>, I thought it would be easier to deal with map images as textures, but I was mistaken. I tried, as long as I could,
  * not to rewrite third-party code. Unfortunately, this was impossible. The main issue was that the
  * {@link https://en.wikipedia.org/wiki/Prime_meridian prime meridian} is
@@ -467,15 +509,15 @@
  * or <a href="../doc/TeseKevinWeiler.pdf">radial-edge</a> data structures required in
  * {@link https://www.sciencedirect.com/science/article/abs/pii/S0010448596000668?via%3Dihub solid modeling}.
  *
- * <p><b style="font-size: 150%;">The <i>Navigare</i> application</b>: Around The World in <a href="../images/Brazil.mp4"> 618 historical figures</a>.</p>
+ * <p><b style="font-size: 150%;">Around The World in <a href="../images/Brazil.mp4"> 618 historical figures</a>.</b></p>
  * <p>When a child has to study history, he/she is generally not able to visualize the actual location of an event.
  * For instance, where were the locations of Thrace, Anatolia, Troy, the Parthian Empire, the Inca Empire, and Rapa Nui?</p>
  *
  * <p>Therefore, it is important to present in a graphical way, the connection between historical events in time and space,
  * and <i>Navigare</i> is an adequate application for accomplishing this goal. However, how <i>Navigare</i> is implemented is not the main point.
  * For not using any npm packages or bundlers, <i>Navigare</i> sticks only with HTML, CSS, JavaScript,
- * and {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API WebGL},
- * plus some packages, including {@link https://threejs.org/ three.js}.</p>
+ * {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API WebGL}
+ * and geometrical models from two {@link https://threejs.org/ packages}.</p>
  *
  * <p>The concepts applied in the implementation rely on {@link https://hefferon.net/linearalgebra/ Linear Algebra}
  * for spatial transformations,
@@ -489,15 +531,19 @@
  * By focusing on foundational principles, we encourage students to explore beyond the surface and engage
  * with the creative possibilities that computer graphics offers.</p>
  *
- * <p>Of course, everything could have been implemented using a package such as three.js only,
- * although {@link https://threejs.org/docs/#OrbitControls OrbitControls}
- * does not provide the flexibility needed to build the interface.
- * Nonetheless, exploring alternative libraries and frameworks could provide additional tools and features
- * that enhance the user experience and streamline development.
+ * <p>
+ * The advantages of using WebGL for graphics programming are numerous, including greater flexibility in building
+ * interfaces. Nonetheless, Navigare has evaluated alternative
+ * libraries and frameworks that could enhance the user experience and streamline development.
+ *
  * Ultimately, the goal is to create an environment where students feel empowered to experiment and innovate,
  * pushing the boundaries of what they can achieve in graphics programming.</p>
  *
- * <p><i>Navigare</i> used no AI and each event was researched one by one about its history
+ * Although everything could have been implemented using a package such as three.js only,
+ * {@link https://threejs.org/docs/#OrbitControls OrbitControls}
+ * does not provide the flexibility needed to build the interface.
+ *
+ * <p><i>Navigare</i> used no AI and each event was researched about its history
  * for dating the occurrences associated with a site.
  * All sites are hold in a JSON file called “<a href="/cwdc/13-webgl/extras/locations.json">locations.json</a>”
  * and it is possible to cycle through the historical figures by country when
@@ -509,8 +555,10 @@
  * <A href="https://www.instagram.com/reel/DRHM2NHj7O_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">United States of America</a>.
  *
  * The sorting of dates uses the day, month and year of the last date of the last entry
- * in the <a href="/cwdc/13-webgl/extras/locations.json">remarkable list</a> field.
- * E.g., "Battle of Britain, 10 July 1940 - 31 October 1940" is sorted using "10 July 1940".</p>
+ * in the <a href="/cwdc/13-webgl/extras/locations.json">remarkable list</a> field
+ * and BC (Before Christ) dates are sorted as negative years.</p>
+ *
+ * E.g., "Battle of Britain, 10 July 1940 - 31 October 1940" is sorted using "10 July 1940".
  * <pre>
  *    "Moffat": {
  *        "country": "⚔ Scotland (United Kingdom)",
@@ -520,6 +568,25 @@
  *        ],
  *        "latitude": 55.333814,
  *        "longitude": -3.444884
+ *    },
+ *    "Paris Meridian": {
+ *        "country": "🔬 France",
+ *        "remarkable": [
+ *            "Paris Observatory, 1667-1671",
+ *            "Meridian line running through the Paris Observatory, 21 June 1667",
+ *            "César-François Cassini de Thury (cartographer), 1714-1784",
+ *            "First Director of the Observatory, 12 November 1771",
+ *            "Pierre Méchain (astronomer), 1744-1804",
+ *            "Jean-Baptiste Delambre (astronomer), 1749-1822",
+ *            "Surveyed the arc length Dunkirk-Barcelona, June 1792 - November 1798",
+ *            "Church of Saint-Éloi - Montjuïc Castle (1,075.6 km)",
+ *            "Distance from the North Pole to the Equator through Paris",
+ *            "1 Quadrant = 5,130,740 toises",
+ *            "1 m = 5,130,740 / 10⁶ = 0.513074 (1 toise = 1.949 m)",
+ *            "Platinum standard meter bar, 22 June 1799"
+ *        ],
+ *        "latitude": 48.8051,
+ *        "longitude": 2.337229
  *    },
  *    "San Francisco": {
  *        "country": "⚔ California (United States)",
@@ -533,7 +600,9 @@
  *    },
  * </pre>
  * <p>Dates should be preceded by a comma in the remarkable list
- * field to be considered for sorting (no error checking is done). Examples:
+ * field to be considered for sorting.</p>
+ *
+ * E.g., the following dates are sorted as shown in the right column:
  * <pre>
  *  , 324                               (1 0 324)
  *  , 657 BC                            (1 0 -657)
@@ -673,8 +742,19 @@
  * straight lines on a piece of paper. Therefore, it is important to realize the difference between
  * {@link https://en.wikipedia.org/wiki/Great-circle_distance distance measurements}
  * on the plane and on a sphere.</p>
- * <p>The interface we propose presents a three-dimensional view of the earth
- * to enhance the perception of the spherical shape of our planet.
+ *
+ * <p>Navigare is designed to serve as a Geomatics (geoespacial sciences) and mapping tool.
+ * It allows users to visualize
+ * complex cartographic and mathematical concepts directly
+ * on a digital platform. Its main contribution is a user-
+ * friendly interface, which presents a three-dimensional view
+ * of the Earth synchronized with a 2D-chart to enhance
+ * the perception of the spherical shape of our planet. For
+ * example, when a user selects a location on the 2D chart,
+ * the corresponding point on the 3D globe rotates into view,
+ * allowing users to immediately grasp the spatial relation-
+ * ship and real-world positioning of the selected location.</p>
+ *
  * Furthermore, we discussed
  * the effect of projections in shape distortion and the
  * need of mathematical integration for the development of the
