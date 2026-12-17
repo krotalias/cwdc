@@ -149,7 +149,7 @@ geometry, lighting, and texture of the scene. A chart map is a texture (an image
 can be applied to a 3D model of the earth to create a realistic representation of the planet.
 
 Texture coordinates can be set in each model or sampled at each pixel in the fragment shader.
-A sphere can also be approximate by subdividing a convex regular polyhedron and solving
+A sphere can also be approximated by subdividing a convex regular polyhedron and solving
 Mipmapping artifact issues by using Tarini's method~\cite{Tar12}, in this case.
 These artifacts show up due to the discontinuity in the seam when crossing the
 line with 0 radians on one side and $2\pi$ on the other.
@@ -235,6 +235,40 @@ Otherwise, only the images listed in the HTML file.
     \end{subfigure}
 
     \caption {Titanic maiden voyage April 10, 1912}
+    \label{fig:ocean}
+
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/NYC-Istanbul.png}
+        \subcaption{New York City \to\ Istanbul \\ Azimuth: 89.78\textdegree, Distance: 8,069.4 km, Lox: 8,660.3 km}
+        \label{fig:nyc}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/NYC-Istanbul-cone.png}%
+        \subcaption{Conical projection}
+        \label{fig:nycb}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \href{https://www.magnific.com/free-vector/global-tectonic-plates-map_228068231.htm#fromView=keyword&page=1&position=0&uuid=69319595-ea83-4169-8e23-7590636783ac&track=ais_hybrid&query=Tectonic+plates+map}{%
+        \includegraphics[width=\textwidth]{figs/NYC-Istanbul-chart.png}%
+        }
+        \subcaption{Tectonic Plates as texture}
+        \label{fig:nycc}
+    \end{subfigure}
+
+    \caption {Caribbean \leftrightarrow\ African plates}
     \label{fig:ocean}
 
 \end{figure}
@@ -351,7 +385,7 @@ that measured half of a minute to approximate the speed of a ship in nautical mi
 
 \newpage
 \subsection{Loxodromes}
-To trace a loxodrome on a Mercator chart, it is necessary to determine the
+To trace a loxodrome on a spherical Mercator chart, it is necessary to determine the
 longitude $\theta$ as a function of latitude $\phi$ and
 the bearing angle $\alpha$~\cite{Veness26}.
 
