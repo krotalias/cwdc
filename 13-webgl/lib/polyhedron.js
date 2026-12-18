@@ -355,10 +355,11 @@ export const radians = (deg) => (deg * Math.PI) / 180;
 export const nsegments = 36;
 
 /**
- * <p>Return a pair of spherical coordinates, in the range [0,1],
- * corresponding to a point p onto the unit sphere.</p>
+ * <p>Return a pair of spherical coordinates (s = θ, t = φ), in the range [0,1],
+ * corresponding to a point p = (x, y, z) onto the unit sphere.</p>
  *
- * The forward projection transforms spherical coordinates into planar coordinates:
+ * The forward map projection transforms spherical coordinates into
+ * 2D planar coordinates (x, y) on a map surface:
  * <ul>
  * <li>if point p is plotted on a plane, we have the
  * {@link https://docs.qgis.org/3.4/en/docs/gentle_gis_introduction/coordinate_reference_systems.html <i>plate carrée</i> projection},
@@ -447,14 +448,19 @@ export function cartesian2Spherical(p, r = 1) {
 }
 
 /**
- * <p>Return a point on the sphere given their
+ * <p>Return a point (x, y, z) on the sphere given their
  * {@link https://people.computing.clemson.edu/~dhouse/courses/405/notes/texture-maps.pdf#page=3 spherical coordinates}: (θ, φ, r=1).</p>
+ * <p>Y-up and the polar angle φ ∈ [0, π]) measured from -y
+ * (so φ = 0 is (0, -r, 0) and φ = π is (0, +r, 0)), <br>
+ * paired with azimuth θ ∈ [0, 2π) in the xz-plane measured
+ * from +x toward -z (right-handed around +y).</p>
  * It is assumed that:
  * <ul>
  *  <li>the two systems have the same origin,</li>
  *  <li>the spherical reference plane is the Cartesian xz plane, </li>
- *  <li>φ is inclination from the y direction, and</li>
- *  <li>the azimuth is measured from the Cartesian x axis, so that the x axis has θ = 0° (prime meridian).</li>
+ *  <li>φ is inclination from the -y direction, and</li>
+ *  <li>the azimuth is measured from the Cartesian +x axis,
+ *      so that the +x axis has θ = 0° (prime meridian).</li>
  *  <li>x = p[0] = r cos(θ) * sin(φ)</li>
  *  <li>z = p[2] = -r sin(θ) * sin(φ)</li>
  *  <li>y = p[1] = -r cos(φ)</li>

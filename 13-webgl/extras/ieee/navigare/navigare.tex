@@ -245,7 +245,7 @@ Otherwise, only the images listed in the HTML file.
         \centering
         \includegraphics[width=\textwidth]{figs/NYC-Istanbul.png}
         \subcaption{New York City \to\ Istanbul \\ Azimuth: 89.78\textdegree, Distance: 8,069.4 km, Lox: 8,660.3 km}
-        \label{fig:nyc}
+        \label{fig:nyca}
     \end{subfigure}
 
     \vspace{0.5cm}
@@ -269,7 +269,7 @@ Otherwise, only the images listed in the HTML file.
     \end{subfigure}
 
     \caption {Caribbean \leftrightarrow\ African plates}
-    \label{fig:ocean}
+    \label{fig:nyc}
 
 \end{figure}
 
@@ -277,7 +277,8 @@ Chart maps are images laid onto a sphere as textures and should have an aspect r
 for equirectangular projections or 1:1 (squared) for Mercator projections.
 As long as a parametrization from $\Re^2$ to $\Re^3$ is known for a surface,
 a texture can be geo-referenced~\cite{Atractor}.
-This is the case of the quadrics, and Navigare also supports cones and cylinders.
+This is the case of the quadrics, and Navigare also supports cones (Figure~\ref{fig:nycb})
+and cylinders (Figure~\ref{fig:Syracuse}).
 
 Maps are transformations from 3D space to 2D space, and they can preserve areas (equal-area maps)
 or angles (conformal maps). In terms of projection invariance, loxodromes appear as straight lines
