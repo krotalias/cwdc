@@ -936,7 +936,7 @@ y to be the value of the latitude.</li>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line602">line 602</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line607">line 607</a>
     </li></ul></dd>
     
 
@@ -1135,7 +1135,7 @@ y to be the value of the latitude.</li>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line532">line 532</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line537">line 537</a>
     </li></ul></dd>
     
 
@@ -1209,7 +1209,7 @@ y to be the value of the latitude.</li>
 
 
 <div class="description">
-    <p>Return a pair of spherical coordinates (s = θ, t = φ), in the range [0,1],
+    <p>Return a pair of spherical (UV - normalized) coordinates (s = θ, t = φ), in the range [0,1],
 corresponding to a point p = (x, y, z) onto the unit sphere.</p>
 
 The forward map projection transforms spherical coordinates into
@@ -1230,9 +1230,14 @@ y to be the value of the latitude.</li>
   <li>Therefore, we will use North-Counterclockwise Convention.</li>
   <li>The 'clockwise from north' convention is used in navigation and mapping.</li>
   <li>________________________________________________</li>
-  <li> atan2(y, x) (East-Counterclockwise Convention)</li>
-  <li> atan2(x, y) (North-Clockwise Convention)</li>
-  <li> atan2(-x,-y) (South-Clockwise Convention)</li>
+  <li> atan2(y, x) (East-Counterclockwise (ECCW) Convention)</li>
+  <li> atan2(-y, x) (East-Clockwise (ECW) Convention)</li>
+  <li> atan2(-y, -x) (West-Counterclockwise (WCCW) Convention)</li>
+  <li> atan2(y, -x) (West-Clockwise (WCW) Convention)</li>
+  <li> atan2(-x,y) (North-Counterclockwise (NCCW) Convention)</li>
+  <li> atan2(x, y) (North-Clockwise (NCW) Convention)</li>
+  <li> atan2(x,-y) (South-Counterclockwise (SCCW) Convention)</li>
+  <li> atan2(-x,-y) (South-Clockwise (SCW) Convention)</li>
   <li>________________________________________________</li>
   <li> cos(φ-90) = sin(φ)</li>
   <li> sin(φ-90) = -cos(φ)</li>
@@ -1392,7 +1397,7 @@ with θ remaining the angle in the zx-plane and φ becoming the angle out of tha
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line431">line 431</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line436">line 436</a>
     </li></ul></dd>
     
 
@@ -1881,7 +1886,7 @@ It is assumed that:
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line573">line 573</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line578">line 578</a>
     </li></ul></dd>
     
 
@@ -2110,7 +2115,7 @@ It is assumed that:
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line503">line 503</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line508">line 508</a>
     </li></ul></dd>
     
 
@@ -2306,7 +2311,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line679">line 679</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line684">line 684</a>
     </li></ul></dd>
     
 
@@ -2570,7 +2575,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line766">line 766</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line771">line 771</a>
     </li></ul></dd>
     
 
@@ -2788,7 +2793,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line744">line 744</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line749">line 749</a>
     </li></ul></dd>
     
 
@@ -3085,7 +3090,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line779">line 779</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line784">line 784</a>
     </li></ul></dd>
     
 
@@ -3343,7 +3348,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line726">line 726</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line731">line 731</a>
     </li></ul></dd>
     
 
@@ -3600,7 +3605,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line755">line 755</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line760">line 760</a>
     </li></ul></dd>
     
 
@@ -3941,7 +3946,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line709">line 709</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line714">line 714</a>
     </li></ul></dd>
     
 
@@ -4078,7 +4083,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line693">line 693</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line698">line 698</a>
     </li></ul></dd>
     
 
@@ -4321,7 +4326,7 @@ It is assumed that:
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line476">line 476</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line481">line 481</a>
     </li></ul></dd>
     
 
@@ -4529,7 +4534,7 @@ As a consequence, we clamp the latitude to &#91;-85°,85°&#93; to avoid any art
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line647">line 647</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line652">line 652</a>
     </li></ul></dd>
     
 
@@ -4957,7 +4962,7 @@ vertices, normal vectors, texture coordinates, mercator coordinates and indices.
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.4</a> on Fri Dec 18 2026 06:52:48 GMT-0300 (Brasilia Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.4</a> on Fri Dec 18 2026 08:41:21 GMT-0300 (Brasilia Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

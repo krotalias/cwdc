@@ -355,7 +355,7 @@ export const radians = (deg) => (deg * Math.PI) / 180;
 export const nsegments = 36;
 
 /**
- * <p>Return a pair of spherical coordinates (s = θ, t = φ), in the range [0,1],
+ * <p>Return a pair of spherical (UV - normalized) coordinates (s = θ, t = φ), in the range [0,1],
  * corresponding to a point p = (x, y, z) onto the unit sphere.</p>
  *
  * The forward map projection transforms spherical coordinates into
@@ -376,9 +376,14 @@ export const nsegments = 36;
  *   <li>Therefore, we will use North-Counterclockwise Convention.</li>
  *   <li>The 'clockwise from north' convention is used in navigation and mapping.</li>
  *   <li>________________________________________________</li>
- *   <li> atan2(y, x) (East-Counterclockwise Convention)</li>
- *   <li> atan2(x, y) (North-Clockwise Convention)</li>
- *   <li> atan2(-x,-y) (South-Clockwise Convention)</li>
+ *   <li> atan2(y, x) (East-Counterclockwise (ECCW) Convention)</li>
+ *   <li> atan2(-y, x) (East-Clockwise (ECW) Convention)</li>
+ *   <li> atan2(-y, -x) (West-Counterclockwise (WCCW) Convention)</li>
+ *   <li> atan2(y, -x) (West-Clockwise (WCW) Convention)</li>
+ *   <li> atan2(-x,y) (North-Counterclockwise (NCCW) Convention)</li>
+ *   <li> atan2(x, y) (North-Clockwise (NCW) Convention)</li>
+ *   <li> atan2(x,-y) (South-Counterclockwise (SCCW) Convention)</li>
+ *   <li> atan2(-x,-y) (South-Clockwise (SCW) Convention)</li>
  *   <li>________________________________________________</li>
  *   <li> cos(φ-90) = sin(φ)</li>
  *   <li> sin(φ-90) = -cos(φ)</li>

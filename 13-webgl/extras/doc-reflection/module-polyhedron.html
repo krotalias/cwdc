@@ -614,14 +614,14 @@ Vertex coordinates:
  <li>z = 1/3 = 0.3333333333333333 (24/9 = 8/9 + (z+1)²)</li>
 </ul>
 
-Four vertices, lower face parallell to the xy plane:
+Four vertices, lower face parallel to the xy plane:
 <ul>
  <li>(r, 0, -z)</li>
  <li>(-x, y, -z)</li>
  <li>(-x, -y, -z)</li>
  <li>(0, 0, 1)</li>
 </ul>
-Alternatively, higher face parallell to the xy plane:
+Alternatively, higher face parallel to the xy plane:
 <ul>
  <li>(0, r, z)</li>
  <li>(y, -x, z)</li>
@@ -700,7 +700,7 @@ Embedded inside a cube:
      <img src="../images/Tetrahedron.svg" width="128">
      <img src="../images/tet.png" width="164">
      <figcaption>
-       Lower face parallell to the xy plane.
+       Lower face parallel to the xy plane.
      </figcaption>
      <img src="../images/Tetraeder_animation_with_cube.gif" width="128">
      <figcaption>
@@ -803,7 +803,7 @@ Embedded inside a cube:
     
 
     
-    <h4 class="name" id=".cartesian2Spherical"><span class="type-signature">(static) </span>cartesian2Spherical<span class="signature">(p)</span><span class="type-signature"> &rarr; {Object.&lt;s:Number, t:Number>}</span></h4>
+    <h4 class="name" id=".cartesian2Conical"><span class="type-signature">(static) </span>cartesian2Conical<span class="signature">(p, h)</span><span class="type-signature"> &rarr; {Object.&lt;r:Number, s:Number, t:Number>}</span></h4>
     
 
     
@@ -811,10 +811,9 @@ Embedded inside a cube:
 
 
 <div class="description">
-    <p>Return a pair of spherical coordinates, in the range [0,1],
-corresponding to a point p onto the unit sphere.</p>
-
-The forward projection transforms spherical coordinates into planar coordinates:
+    <p>Return a pair of conical coordinates, in the range [0,1],
+corresponding to a point p onto the unit cone.</p>
+The forward projection transforms conical coordinates into planar coordinates:
 <ul>
 <li>if point p is plotted on a plane, we have the
 <a href="https://docs.qgis.org/3.4/en/docs/gentle_gis_introduction/coordinate_reference_systems.html"><i>plate carrée</i> projection</a>,
@@ -822,30 +821,6 @@ a special case of the equirectangular projection.</li>
 <li>this projection maps x to be the value of the longitude and
 y to be the value of the latitude.</li>
 </ul>
-
-<p>The singularity of the mapping (parametrization) is at φ = 0 (y = -r) and φ = π (y = r):</p>
-<ul>
-  <li>In this case, an entire line at the top (or bottom) boundary of the texture is mapped onto a single point.</li>
-  <li> In <a href="https://en.wikipedia.org/wiki/Geographic_coordinate_system">geographic coordinate system</a>,
-  φ is measured from the positive y axis (North), not the z axis, as it is usual in math books.
-  <li>Therefore, we will use North-Counterclockwise Convention.</li>
-  <li>The 'clockwise from north' convention is used in navigation and mapping.</li>
-  <li>________________________________________________</li>
-  <li> atan2(y, x) (East-Counterclockwise Convention)</li>
-  <li> atan2(x, y) (North-Clockwise Convention)</li>
-  <li> atan2(-x,-y) (South-Clockwise Convention)</li>
-  <li>________________________________________________</li>
-  <li> cos(φ-90) = sin(φ)</li>
-  <li> sin(φ-90) = -cos(φ)</li>
-  <li> x = r cos(θ) sin(φ) </li>
-  <li> y = −r cos (φ) </li>
-  <li> z = -r sin(θ) sin(φ) </li>
-  <li> z/x = −(r sin(θ) sin(φ)) / (r cos(θ) sin(φ)) = -sin(θ) / cos(θ) = −tanθ </li>
-  <li> θ = atan(−z/x) </li>
-  <li> φ = acos(−y/r) </li>
-</ul>
-Note that this definition provides a logical extension of the usual polar coordinates notation,<br>
-with θ remaining the angle in the zx-plane and φ becoming the angle out of that plane.
 </div>
 
 
@@ -897,7 +872,30 @@ with θ remaining the angle in the zx-plane and φ becoming the angle out of tha
 
             
 
-            <td class="description last">a point on the sphere.</td>
+            <td class="description last">a point on the cone.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>h</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">height of the cone.</td>
         </tr>
 
     
@@ -938,7 +936,468 @@ with θ remaining the angle in the zx-plane and φ becoming the angle out of tha
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line427">line 427</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line607">line 607</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    point p in conical coordinates:
+ <ul>
+    <li>const [x, y, z] = p</li>
+    <li>r = √(x² + z²)</li>
+    <li>s = θ = atan2(-z, x) / 2π + 0.5</li>
+    <li>t = y/h + 0.5</li>
+    <li>tg(-θ) = -tg(θ) = tan (z/x)
+    <li>arctan(-θ) = -arctan(θ) = atan2(z, x)
+ </ul>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object.&lt;r:Number, s:Number, t:Number></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".cartesian2Cylindrical"><span class="type-signature">(static) </span>cartesian2Cylindrical<span class="signature">(p, h)</span><span class="type-signature"> &rarr; {Object.&lt;r:Number, s:Number, t:Number>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Return a pair of cylindrical coordinates, in the range [0,1],
+corresponding to a point p onto the unit cylinder.</p>
+The forward projection transforms cylindrical coordinates into planar coordinates:
+<ul>
+<li>if point p is plotted on a plane, we have the
+<a href="https://docs.qgis.org/3.4/en/docs/gentle_gis_introduction/coordinate_reference_systems.html"><i>plate carrée</i> projection</a>,
+a special case of the equirectangular projection.</li>
+<li>this projection maps x to be the value of the longitude and
+y to be the value of the latitude.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>p</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">vec3</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">a point on the cylinder.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>h</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">height of the cylinder.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line537">line 537</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    point p in cylindrical coordinates:
+ <ul>
+    <li>const [x, y, z] = p</li>
+    <li>r = √(x² + z²)</li>
+    <li>s = θ = atan2(-z, x) / 2π + 0.5</li>
+    <li>t = y/h + 0.5</li>
+    <li>tg(-θ) = -tg(θ) = tan (z/x)
+    <li>arctan(-θ) = -arctan(θ) = atan2(z, x)
+ </ul>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object.&lt;r:Number, s:Number, t:Number></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".cartesian2Spherical"><span class="type-signature">(static) </span>cartesian2Spherical<span class="signature">(p, r<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Object.&lt;s:Number, t:Number>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Return a pair of spherical (UV - normalized) coordinates (s = θ, t = φ), in the range [0,1],
+corresponding to a point p = (x, y, z) onto the unit sphere.</p>
+
+The forward map projection transforms spherical coordinates into
+2D planar coordinates (x, y) on a map surface:
+<ul>
+<li>if point p is plotted on a plane, we have the
+<a href="https://docs.qgis.org/3.4/en/docs/gentle_gis_introduction/coordinate_reference_systems.html"><i>plate carrée</i> projection</a>,
+a special case of the equirectangular projection.</li>
+<li>this projection maps x to be the value of the longitude and
+y to be the value of the latitude.</li>
+</ul>
+
+<p>The singularity of the mapping (parameterization) is at φ = 0 (y = -r) and φ = π (y = r):</p>
+<ul>
+  <li>In this case, an entire line at the top (or bottom) boundary of the texture is mapped onto a single point.</li>
+  <li> In <a href="https://en.wikipedia.org/wiki/Geographic_coordinate_system">geographic coordinate system</a>,
+  φ is measured from the positive y axis (North), not the z axis, as it is usual in math books.
+  <li>Therefore, we will use North-Counterclockwise Convention.</li>
+  <li>The 'clockwise from north' convention is used in navigation and mapping.</li>
+  <li>________________________________________________</li>
+  <li> atan2(y, x) (East-Counterclockwise (ECCW) Convention)</li>
+  <li> atan2(-y, x) (East-Clockwise (ECW) Convention)</li>
+  <li> atan2(-y, -x) (West-Counterclockwise (WCCW) Convention)</li>
+  <li> atan2(y, -x) (West-Clockwise (WCW) Convention)</li>
+  <li> atan2(-x,y) (North-Counterclockwise (NCCW) Convention)</li>
+  <li> atan2(x, y) (North-Clockwise (NCW) Convention)</li>
+  <li> atan2(x,-y) (South-Counterclockwise (SCCW) Convention)</li>
+  <li> atan2(-x,-y) (South-Clockwise (SCW) Convention)</li>
+  <li>________________________________________________</li>
+  <li> cos(φ-90) = sin(φ)</li>
+  <li> sin(φ-90) = -cos(φ)</li>
+  <li> x = r cos(θ) sin(φ) </li>
+  <li> y = −r cos (φ) </li>
+  <li> z = -r sin(θ) sin(φ) </li>
+  <li> z/x = −(r sin(θ) sin(φ)) / (r cos(θ) sin(φ)) = -sin(θ) / cos(θ) = −tanθ </li>
+  <li> θ = atan(−z/x) </li>
+  <li> φ = acos(−y/r) </li>
+</ul>
+Note that this definition provides a logical extension of the usual polar coordinates notation,<br>
+with θ remaining the angle in the zx-plane and φ becoming the angle out of that plane.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>p</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">vec3</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last">a point on the sphere.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    1
+                
+                </td>
+            
+
+            <td class="description last">radius.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line436">line 436</a>
     </li></ul></dd>
     
 
@@ -1007,10 +1466,12 @@ Since the positive angular direction is CCW,
 we can not use North-Clockwise Convention,
 because the image would be rendered mirrored.
 <ul>
- <li>border ≡ antimeridian
+ <li>border ≡ antimeridian</li>
  <li>atan2(-z, x) (border at -x axis of the image - wrap left to right) (correct form) or </li>
  <li>atan2(z, -x) (border at x axis of the image - wrap right to left). </li>
  <li>atan2(z, x) (border at x axis of the image - mirrored). </li>
+ <li>atan2(±y, 0) is ±π/2, which corresponds to -90° or 90° in degrees.</li>
+ <li>atan2(0,0) is 0, which corresponds to 0° in degrees.</li>
 </ul>
 </div>
 
@@ -1245,6 +1706,482 @@ because the image would be rendered mirrored.
     
 
     
+    <h4 class="name" id=".conical2Cartesian"><span class="type-signature">(static) </span>conical2Cartesian<span class="signature">(r, h, s, y)</span><span class="type-signature"> &rarr; {vec3}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Return a point on the cone given their
+<a href="https://en.wikipedia.org/wiki/Cylindrical_coordinate_system">conical coordinates</a>: (r, h, θ, y=1).</p>
+It is assumed that:
+<ul>
+ <li>the two systems have the same origin,</li>
+ <li>the conical reference plane is the Cartesian xz plane, </li>
+ <li>the azimuth is measured from the Cartesian x axis, so that the x axis has θ = 0° (prime meridian).</li>
+ <li>x = p[0] = (-y/h + 0.5) / h * r cos(θ)</li>
+ <li>z = p[2] = (y/h + 0.5) / h * r sin(θ)</li>
+ <li>y = p[1] = y</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">cone radius, r ≥ 0.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>h</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">cone height, h ≥ 0.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>s</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">azimuth angle θ, 0 ≤ θ ≤ 2π.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>y</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">height, -h/2 ≤ y ≤ h/2.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line578">line 578</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+    <dt class="tag-see">See:</dt>
+    <dd class="tag-see">
+        <ul>
+            <li><a href="https://mathworld.wolfram.com/Cone.html">Cone</a></li>
+        
+            <li><a href="https://en.wikipedia.org/wiki/Conical_surface">Conical surface</a></li>
+        
+            <li><figure>
+         <img src="../images/cone.png" width="256">
+         <img src="../images/Cone2.png" width="256">
+     </figure></li>
+        </ul>
+    </dd>
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    cartesian point onto the cone.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">vec3</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".cylindrical2Cartesian"><span class="type-signature">(static) </span>cylindrical2Cartesian<span class="signature">(r, s, y)</span><span class="type-signature"> &rarr; {vec3}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Return a point on the cylinder given their
+<a href="https://en.wikipedia.org/wiki/Cylindrical_coordinate_system">cylindrical coordinates</a>: (r, θ, y).</p>
+It is assumed that:
+<ul>
+ <li>the two systems have the same origin,</li>
+ <li>the cylindrical reference plane is the Cartesian xz plane, </li>
+ <li>the azimuth is measured from the Cartesian x axis, so that the x axis has θ = 0° (prime meridian).</li>
+ <li>x = p[0] = r cos(θ)</li>
+ <li>z = p[2] = -r sin(θ)</li>
+ <li>y = p[1] = y</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">cylinder radius, r ≥ 0.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>s</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">azimuth angle θ, 0 ≤ θ ≤ 2π.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>y</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">y-axis coordinate.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line508">line 508</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+    <dt class="tag-see">See:</dt>
+    <dd class="tag-see">
+        <ul>
+            <li><a href="https://mathworld.wolfram.com/CylindricalCoordinates.html">cylindrical coordinates</a></li>
+        
+            <li><img src="../images/cylindrical-projection.png" width="256"></li>
+        </ul>
+    </dd>
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    cartesian point onto the cylinder.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">vec3</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
     <h4 class="name" id=".mercator2Spherical"><span class="type-signature">(static) </span>mercator2Spherical<span class="signature">(x, y)</span><span class="type-signature"> &rarr; {Object.&lt;x:Number, y:Number>}</span></h4>
     
 
@@ -1374,7 +2311,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line532">line 532</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line684">line 684</a>
     </li></ul></dd>
     
 
@@ -1439,7 +2376,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
 
     
-    <h4 class="name" id=".pointsOnAntiMeridian"><span class="type-signature">(static) </span>pointsOnAntiMeridian<span class="signature">(n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
+    <h4 class="name" id=".pointsOnAntiMeridian"><span class="type-signature">(static) </span>pointsOnAntiMeridian<span class="signature">(r<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>, anti<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
     
 
     
@@ -1487,7 +2424,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
 
         <tr>
             
-                <td class="name"><code>n</code></td>
+                <td class="name"><code>r</code></td>
             
 
             <td class="type">
@@ -1514,371 +2451,12 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
             
                 <td class="default">
                 
-                    nsegments
+                    1
                 
                 </td>
             
 
-            <td class="description last">number of points.</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-
-
-
-
-
-<dl class="details">
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-    <dt class="tag-source">Source:</dt>
-    <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line615">line 615</a>
-    </li></ul></dd>
-    
-
-    
-
-    
-
-    
-</dl>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<h5>Returns:</h5>
-
-        
-<div class="param-desc">
-    points on the anti meridian.
-</div>
-
-
-
-<dl>
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type">Float32Array</span>
-
-
-    </dd>
-</dl>
-
-    
-
-
-
-
-
-        
-            
-
-    
-
-    
-    <h4 class="name" id=".pointsOnEquator"><span class="type-signature">(static) </span>pointsOnEquator<span class="signature">(n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
-    
-
-    
-
-
-
-<div class="description">
-    Return an array with n points on the equator.
-</div>
-
-
-
-
-
-
-
-
-
-    <h5>Parameters:</h5>
-    
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-        <th>Default</th>
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>n</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">Number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                    nsegments
-                
-                </td>
-            
-
-            <td class="description last">number of points.</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-
-
-
-
-
-<dl class="details">
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-    <dt class="tag-source">Source:</dt>
-    <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line597">line 597</a>
-    </li></ul></dd>
-    
-
-    
-
-    
-
-    
-</dl>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<h5>Returns:</h5>
-
-        
-<div class="param-desc">
-    points on the equator.
-</div>
-
-
-
-<dl>
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type">Float32Array</span>
-
-
-    </dd>
-</dl>
-
-    
-
-
-
-
-
-        
-            
-
-    
-
-    
-    <h4 class="name" id=".pointsOnMeridian"><span class="type-signature">(static) </span>pointsOnMeridian<span class="signature">(longitude<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>, anti<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
-    
-
-    
-
-
-
-<div class="description">
-    Return an array with n points on a meridian given its
-<a href="https://en.wikipedia.org/wiki/Longitude">longitude</a>.
-</div>
-
-
-
-
-
-
-
-
-
-    <h5>Parameters:</h5>
-    
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-        <th>Default</th>
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>longitude</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">Number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                    0
-                
-                </td>
-            
-
-            <td class="description last">distance east or west of the prime meridian: [-180°,180°]</td>
+            <td class="description last">sphere radius.</td>
         </tr>
 
     
@@ -1997,7 +2575,522 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line627">line 627</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line771">line 771</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    points on the anti meridian.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Float32Array</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".pointsOnEquator"><span class="type-signature">(static) </span>pointsOnEquator<span class="signature">(r<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Return an array with n points on the equator.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    1
+                
+                </td>
+            
+
+            <td class="description last">sphere radius.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>n</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    nsegments
+                
+                </td>
+            
+
+            <td class="description last">number of points.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line749">line 749</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    points on the equator.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Float32Array</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".pointsOnMeridian"><span class="type-signature">(static) </span>pointsOnMeridian<span class="signature">(longitude<span class="signature-attributes">opt</span>, r<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>, anti<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Return an array with n points on a meridian given its
+<a href="https://en.wikipedia.org/wiki/Longitude">longitude</a>.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>longitude</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    0
+                
+                </td>
+            
+
+            <td class="description last">distance east or west of the prime meridian: [-180°,180°]</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    1
+                
+                </td>
+            
+
+            <td class="description last">sphere radius.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>n</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    nsegments
+                
+                </td>
+            
+
+            <td class="description last">number of points.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>anti</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Boolean</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    false
+                
+                </td>
+            
+
+            <td class="description last">whether to draw the antimeridian also.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line784">line 784</a>
     </li></ul></dd>
     
 
@@ -2055,7 +3148,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
 
     
-    <h4 class="name" id=".pointsOnParallel"><span class="type-signature">(static) </span>pointsOnParallel<span class="signature">(latitude<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
+    <h4 class="name" id=".pointsOnParallel"><span class="type-signature">(static) </span>pointsOnParallel<span class="signature">(latitude<span class="signature-attributes">opt</span>, r<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
     
 
     
@@ -2143,7 +3236,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
 
         <tr>
             
-                <td class="name"><code>n</code></td>
+                <td class="name"><code>r</code></td>
             
 
             <td class="type">
@@ -2170,154 +3263,14 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
             
                 <td class="default">
                 
-                    nsegments
+                    1
                 
                 </td>
             
 
-            <td class="description last">number of points.</td>
+            <td class="description last">sphere radius.</td>
         </tr>
 
-    
-    </tbody>
-</table>
-
-
-
-
-
-
-<dl class="details">
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-    <dt class="tag-source">Source:</dt>
-    <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line578">line 578</a>
-    </li></ul></dd>
-    
-
-    
-
-    
-
-    
-</dl>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<h5>Returns:</h5>
-
-        
-<div class="param-desc">
-    points on the parallel.
-</div>
-
-
-
-<dl>
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type">Float32Array</span>
-
-
-    </dd>
-</dl>
-
-    
-
-
-
-
-
-        
-            
-
-    
-
-    
-    <h4 class="name" id=".pointsOnPrimeMeridian"><span class="type-signature">(static) </span>pointsOnPrimeMeridian<span class="signature">(n<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
-    
-
-    
-
-
-
-<div class="description">
-    Return an array with n points on the prime meridian.
-</div>
-
-
-
-
-
-
-
-
-
-    <h5>Parameters:</h5>
-    
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-        <th>Default</th>
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
     
 
         <tr>
@@ -2395,7 +3348,264 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line606">line 606</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line731">line 731</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    points on the parallel.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Float32Array</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".pointsOnPrimeMeridian"><span class="type-signature">(static) </span>pointsOnPrimeMeridian<span class="signature">(r<span class="signature-attributes">opt</span>, n<span class="signature-attributes">opt</span>, anti<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Float32Array}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Return an array with n points on the prime meridian.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>r</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    1
+                
+                </td>
+            
+
+            <td class="description last">sphere radius.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>n</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    nsegments
+                
+                </td>
+            
+
+            <td class="description last">number of points.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>anti</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Boolean</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    false
+                
+                </td>
+            
+
+            <td class="description last">whether to draw the antimeridian also.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line760">line 760</a>
     </li></ul></dd>
     
 
@@ -2736,7 +3946,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line562">line 562</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line714">line 714</a>
     </li></ul></dd>
     
 
@@ -2873,7 +4083,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line546">line 546</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line698">line 698</a>
     </li></ul></dd>
     
 
@@ -2909,7 +4119,7 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
     
 
     
-    <h4 class="name" id=".spherical2Cartesian"><span class="type-signature">(static) </span>spherical2Cartesian<span class="signature">(s, t, r)</span><span class="type-signature"> &rarr; {vec3}</span></h4>
+    <h4 class="name" id=".spherical2Cartesian"><span class="type-signature">(static) </span>spherical2Cartesian<span class="signature">(s, t, r<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {vec3}</span></h4>
     
 
     
@@ -2917,14 +4127,19 @@ to a 2D point (θ, φ) in <a href="https://paulbourke.net/geometry/transformatio
 
 
 <div class="description">
-    <p>Return a point on the unit sphere given their
+    <p>Return a point (x, y, z) on the sphere given their
 <a href="https://people.computing.clemson.edu/~dhouse/courses/405/notes/texture-maps.pdf#page=3">spherical coordinates</a>: (θ, φ, r=1).</p>
+<p>Y-up and the polar angle φ ∈ [0, π]) measured from -y
+(so φ = 0 is (0, -r, 0) and φ = π is (0, +r, 0)), <br>
+paired with azimuth θ ∈ [0, 2π) in the xz-plane measured
+from +x toward -z (right-handed around +y).</p>
 It is assumed that:
 <ul>
  <li>the two systems have the same origin,</li>
  <li>the spherical reference plane is the Cartesian xz plane, </li>
- <li>φ is inclination from the y direction, and</li>
- <li>the azimuth is measured from the Cartesian x axis, so that the x axis has θ = 0° (prime meridian).</li>
+ <li>φ is inclination from the -y direction, and</li>
+ <li>the azimuth is measured from the Cartesian +x axis,
+     so that the +x axis has θ = 0° (prime meridian).</li>
  <li>x = p[0] = r cos(θ) * sin(φ)</li>
  <li>z = p[2] = -r sin(θ) * sin(φ)</li>
  <li>y = p[1] = -r cos(φ)</li>
@@ -2952,7 +4167,11 @@ It is assumed that:
         <th>Type</th>
 
         
+        <th>Attributes</th>
+        
 
+        
+        <th>Default</th>
         
 
         <th class="last">Description</th>
@@ -2977,7 +4196,19 @@ It is assumed that:
             </td>
 
             
+                <td class="attributes">
+                
 
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
             
 
             <td class="description last">azimuth angle θ, 0 ≤ θ ≤ 2π.</td>
@@ -3000,7 +4231,19 @@ It is assumed that:
             </td>
 
             
+                <td class="attributes">
+                
 
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
             
 
             <td class="description last">zenith angle φ, 0 ≤ φ ≤ π.</td>
@@ -3023,10 +4266,26 @@ It is assumed that:
             </td>
 
             
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
 
+                
+
+                
+                </td>
             
 
-            <td class="description last">radius distance, r ≥ 0.</td>
+            
+                <td class="default">
+                
+                    1
+                
+                </td>
+            
+
+            <td class="description last">sphere radius, r ≥ 0.</td>
         </tr>
 
     
@@ -3067,7 +4326,7 @@ It is assumed that:
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line467">line 467</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line481">line 481</a>
     </li></ul></dd>
     
 
@@ -3151,13 +4410,13 @@ The following <a href="https://mathworld.wolfram.com/MercatorProjection.html">eq
 place the x-axis of the projection on the equator,
 and the y-axis at longitude θ<sub>0</sub>, where θ is the longitude and φ is the latitude:
 <ul>
-   <li>x =	θ - θ<sub>0</sub>, 0 ≤ θ - θ<sub>0</sub> ≤ 2π</li>
-   <li>y =	ln [tan (π/4 + φ/2)], -π/2 ≤ φ ≤ π/2 → -π ≤ y ≤ π </li>
+   <li>x = R (θ - θ<sub>0</sub>), 0 ≤ θ - θ<sub>0</sub> ≤ 2π</li>
+   <li><span style="display: flex;">y = R ∫ <span style="display: flex; align-items: center; flex-direction: column; font-size: 0.75rem;"><sup>φ</sup> <sub>0</sub></span>sec(φ) dφ = ln [tan (π/4 + φ/2)], -π/2 < φ < π/2</span></li>
 </ul>
 The poles extent to infinity. Therefore, to create a square image,
 the maximum latitude occurs at y = π, namely:
 <ul>
-   <li>φ<sub>max</sub> = 2 atan (e<sup>π</sup>) - π /2 = 85.051129°</li>
+   <li>φ<sub>max</sub> = 2 atan (e<sup>y/R</sup>) - π /2 = 85.051129°</li>
 </ul>
 As a consequence, we clamp the latitude to &#91;-85°,85°&#93; to avoid any artifact.
 </div>
@@ -3275,7 +4534,7 @@ As a consequence, we clamp the latitude to &#91;-85°,85°&#93; to avoid any art
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line500">line 500</a>
+        <a href="lib_polyhedron.js.html">lib/polyhedron.js</a>, <a href="lib_polyhedron.js.html#line652">line 652</a>
     </li></ul></dd>
     
 
@@ -3289,7 +4548,13 @@ As a consequence, we clamp the latitude to &#91;-85°,85°&#93; to avoid any art
         
             <li><a href="https://paulbourke.net/panorama/webmerc2sphere/">Converting Web Mercator projection to equirectangular</a></li>
         
-            <li><img src="../images/Cylindrical_Projection_basics2.svg"></li>
+            <li><a href="https://ccv.eng.wayne.edu/reference/mercator-15dec2015.pdf#page=35">The normal Mercator projection</a></li>
+        
+            <li><a href="http://math2.org/math/integrals/more/sec.htm">Integral sec(x)</a></li>
+        
+            <li><img src="../images/cylProj.png" width="556"></li>
+        
+            <li><img src="../images/merc.png" width="128"></li>
         </ul>
     </dd>
     
@@ -3697,7 +4962,7 @@ vertices, normal vectors, texture coordinates, mercator coordinates and indices.
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.4</a> on Mon Feb 24 2025 06:38:17 GMT-0300 (Brasilia Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.4</a> on Fri Dec 18 2026 08:41:26 GMT-0300 (Brasilia Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>
