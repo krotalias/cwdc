@@ -195,7 +195,9 @@
  * ({@link https://en.wikipedia.org/wiki/Equal-area_projection equal-area maps}) or angles
  * ({@link https://en.wikipedia.org/wiki/Conformal_map conformal maps}).
  * In terms of projection invariance, loxodromes appear as {@link https://grokipedia.com/page/loxodromic_navigation straight lines}
- * on conformal map projections.
+ * on conformal map projections only when meridians map to parallel straight lines with a uniform
+ * angular reference across the chart, as in the
+ * {@link https://ccv.eng.wayne.edu/reference/mercator-15dec2015.pdf#page=21 normal Mercator projection}.
  * Therefore, the success of the
  * {@link https://en.wikipedia.org/wiki/Mercator_projection Mercator projection}
  * lies in its ability to preserve angles, making it ideal for navigation
@@ -794,8 +796,9 @@
  * @see <a href="https://djalil.chafai.net/blog/wp-content/uploads/2011/11/Letac-From-Archimedes-to-Statistics-The-area-of-the-sphere.pdf">From Archimedes to statistics: the area of the sphere</a>
  * @see <a href="https://cuhkmath.wordpress.com/2018/01/05/archimedes-and-the-area-of-sphere/">Archimedes and the area of sphere</a>
  * @see <a href="https://arxiv.org/pdf/1905.11214">On some information geometric structures concerning Mercator projections</a>
- * @see <a href="https://math.uit.no/ansatte/dennis/MoMS2017-Lec3.pdf">The Mathematics of Maps</a>
+ * @see <a href="https://www.ind.ku.dk/publikationer/studenterserien/studenterserien-publikationer/128-josefine-zwisler/128_J.Zwisler.pdf">The Mathematics of Map Projections</a>
  * @see <a href="https://liorsinai.github.io/mathematics/2020/08/27/secant-mercator.html">100 years to solve an integral</a>
+ * @see <a href="https://link.springer.com/article/10.1007/s42489-022-00115-5">Mercator's Geometric Method in the Construction of His Projection from 1569</a>
  * @see <a href="https://arxiv.org/html/2611.16810v1#S3.F4">Classification and Geometry of Loxodromic Curves</a>
  * @see <a href="https://kartoweb.itc.nl/geometrics/Map projections/mappro.html">Map projections</a>
  * @see {@link https://paulbourke.net/dome/distortion/ "Distortion", the incorrect and correct usage of the word}
@@ -832,7 +835,8 @@
  *      </figure>
  * @see <figure>
  *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map">
- *      <img src="../images/Globe-Earth-land-distortion-projection-Mercator-latitudes.jpg" height="340" title="mercator projection">
+ *      <a href="https://blog.studioblueplanet.net/archives/972"><img src="../images/central-cylindrical-projection.png" height="340" title="mercator projection"></a>
+ *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
  *      <figcaption style="font-size: 200%">
  *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection</a><br>
  *      <a href="https://www.youtube.com/watch?v=kIID5FDi2JQ&pp=0gcJCdgAo7VqN5tD">(not a cylindrical <u>radial</u> projection)</a>
