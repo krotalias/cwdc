@@ -3251,6 +3251,7 @@
         "country": "New York (United States)",
         "remarkable": [
             "Settled, 20 May 1624",
+            "Five boroughs: Manhattan, Brooklyn, Queens, Bronx, Staten Island",
             "Columbia University (Ivy League), 25 May 1754",
             "Theodore Roosevelt Jr., 1858-1919",
             "Harvard A.B. History, 1876-1880",
@@ -4614,15 +4615,17 @@
         "country": "California (United States)",
         "remarkable": [
             "Steve Jobs, 1955-2011",
-            "Reed College, 1972-1974",
+            "Reed College, September 1972 - February 1974",
             "Apple I (Steve Wozniak), 1 April 1976 - 30 September 1977",
-            "Apple Inc. (CEO), 1 April 1976 - 24 August 2011",
+            "Apple Inc. (CEO), 1 April 1976 - 16 September 1985",
+            "NeXT, 16 September 1985 - 4 February 1997",
+            "Pixar founder (sold to Disney for $7.4B), 3 February 1986 - 5 May 2006",
+            "Apple Inc. (iCEO), 16 September 1997 - 24 August 2011",
             "iMac, 15 August 1998",
-            "iPod, 10 November 2001",
+            "iPod, 10 November 2001 - 10 May 2022",
             "iPhone 3, 29 June 2007",
             "iPad, 3 April 2010",
-            "NeXT, 1985-1997",
-            "Pixar (sold to Disney for $7.4B), 1986-2006"
+            "Died of pancreas cancer, 5 October 2011"
         ],
         "latitude": 37.317165398,
         "longitude": -122.038499846
@@ -8381,7 +8384,7 @@
         "country": "Italy",
         "remarkable": [
             "Founded by Romulus and Remus, 21 April 753 BC",
-            "Gaius Julius Caesar, 100-44 BC",
+            "Gaius Julius Caesar, 12 July 100 - 15 March 44 BC",
             "Captured by Cilician pirates, 75 BC",
             "Gallic Wars, 58-50 BC",
             "Invasions of Britain, 55-54 BC",
