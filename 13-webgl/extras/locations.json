@@ -7801,7 +7801,10 @@
             "King of Epirus, 306 BC",
             "One of the greatest generals of antiquity",
             "Pyrrhic War, 280-275 BC",
-            "Battle of Beneventum (last), 275 BC"
+            "Battle of Asculum (Pyrrhic victory origin), 279 BC",
+            "Lifted the Carthaginian Siege of Syracuse, 278 BC",
+            "Battle of Beneventum (last and returned to Epirus), 275 BC",
+            "Battle of Argos (hit by a tile and died), 272 BC"
         ],
         "latitude": 39.5661,
         "longitude": 20.7583
@@ -8918,6 +8921,16 @@
         ],
         "latitude": 50.735278,
         "longitude": 7.102222
+    },
+    "Martinitoren": {
+        "country": "⚔ Groningen (Netherlands)",
+        "remarkable": [
+            "Tower construction (carillon with 62 bells), 1469-1482",
+            "Siege of Groningen (Spanish surrendered), 22 July 1594",
+            "Battle of Groningen (2nd Canadian Division), 13 April 1945"
+        ],
+        "latitude": 53.2225,
+        "longitude": 6.4249
     },
     "Domrémy la Pucelle": {
         "country": "France",
