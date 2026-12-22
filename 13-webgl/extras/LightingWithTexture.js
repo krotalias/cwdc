@@ -835,7 +835,9 @@
  * @see <figure>
  *      <a href="https://en.wikipedia.org/wiki/File:Central_cylindric_projection_square.JPG"><img src="../images/Central_cylindric_projection_square.jpg" height="340" title="Spherical Mercator projection"></a>
  *      <a href="https://blog.studioblueplanet.net/archives/972"><img src="../images/central-cylindrical-projection.png" height="340" title="mercator projection"></a>
+ *      <br>
  *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
+ *      <a href="https://commons.wikimedia.org/wiki/File:Trigonometry.svg"><img src="../images/Trigonometry.png" height="340" title="Spherical Mercator projection"></a>
  *      <figcaption style="font-size: 150%">
  *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: x = R θ , y(φ) = R tan(φ)</a><br>
  *      <a href="https://www.youtube.com/watch?v=kIID5FDi2JQ&pp=0gcJCdgAo7VqN5tD">(Mercator is not a cylindrical <u>radial</u> projection)</a>
