@@ -233,8 +233,8 @@
  * </div>
  *
  * <ul>
- *  <li> δθ = δx </li>
- *  <li>R cos(φ) / R = δx / d  ⇒ d = δx / cos(φ) = δx sec(φ) </li>
+ *  <li>R cos(φ) / R = δx / deq
+ *  <li> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; deq = δx / cos(φ) = δx sec(φ) </li>
  * <br>
  *  -------- {@link module:polyhedron.spherical2Mercator Mercator chart} --------
  *
@@ -339,25 +339,17 @@
  * the <a href="../images/Tromsø-chart.png">map</a>
  * (21 km on the <a href="../images/Tromsø-globe.png">ground</a>):
  * <ul style="list-style-type: none;">
- *    <li>const Tromsø = {@link gpsCoordinates}["Tromsø"];  // Norway</li>
- *    <li>const { latitude: lat, longitude: lon } = Tromsø;</li>
- *    <li>const rlat = {@link toRadian}(lat);</li>
- *    <li>const psi1 = {@link toMercator}(rlat, true);</li>
- *    <li>const psi2 = {@link toMercator}(rlat);</li>
- *    <li>const N_ellipsoid = {@link earthMajorAxis} * psi1;</li>
- *    <li>const N_sphere = {@link earthMajorAxis} * psi2;</li>
- *    <li>const ndiff = Math.abs(N_ellipsoid - N_sphere);</li>
- *    <li>console.log(`Northing difference (${lat}°): ${ndiff.toFixed(2)} km`);</li>
- *    <li>// Northing difference (69.6517°): 40.11 km</li>
- *    <br>
- *    <li>const latGlobe = {@link toDegrees}({@link toSpherical}(psi1));</li>
- *    <li>const locGlobe = { latitude: latGlobe, longitude: lon };</li>
- *    <li>const gdiff = {@link haversine}(loc, locGlobe).km;</li>
- *    <li>console.log(`Ground difference (${lat}°): ${gdiff.toFixed(2)} km`);</li>
- *    <li>// Ground difference (69.6517°): 13.97 km</li>
+ * <li> const [ndifT,gdifT] = {@link northingDifference}("Tromsø") // Norway </li>
+ * <li> const [ndifM,gdifM] = {@link northingDifference}("Martinitoren") // Netherlands </li>
+ * <li> &nbsp;
+ * <li> ndifT: Northing difference (69.6517°): 40.11 km </li>
+ * <li> gdifT: Ground difference (69° 39' 6'' N): 13.97 km </li>
+ * <li> ndifM: Northing difference (53.2225°): 34.25 km </li>
+ * <li> gdifM: Ground difference (53° 13' 21'' N): 20.53 km </li>
  * </ul>
  * Nonetheless, all formulae implemented in <i>Navigare</i> consider the globe as a perfect sphere.
- * The only exception is function {@link calculateLoxodromeDistanceWGS84}.</p>
+ * The only exception are functions {@link calculateLoxodromeDistanceWGS84} and
+ * {@link toMercator}.</p>
  *
  * <p><b style="font-size: 150%;">Historical Context</b></p>
  * <p>{@link https://en.wikipedia.org/wiki/Gerardus_Mercator Gerardus Mercator} was able to create
@@ -834,12 +826,14 @@
  *      </figcaption>
  *      </figure>
  * @see <figure>
+ *      <a href="https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_projection_Square.JPG"><img src="../images/world-map-Mercator.jpg" height="340" title="mercator world map">
  *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map">
  *      <figcaption style="font-size: 150%">
  *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: x = R θ, y(φ) = R ln [tan (π/4 + φ/2)]</a>
  *      </figcaption>
  *      </figure>
- *      <figure>
+ * @see <figure>
+ *      <a href="https://en.wikipedia.org/wiki/File:Central_cylindric_projection_square.JPG"><img src="../images/Central_cylindric_projection_square.jpg" height="340" title="Spherical Mercator projection"></a>
  *      <a href="https://blog.studioblueplanet.net/archives/972"><img src="../images/central-cylindrical-projection.png" height="340" title="mercator projection"></a>
  *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
  *      <figcaption style="font-size: 150%">

@@ -420,24 +420,18 @@ Misinterpreting Web Mercator for the standard Mercator during coordinate convers
 can lead to deviations as much as 43 km on the map~\cite{stefanakis2017web} (21 km on the ground)~\cite{EPSG3857}:
 
 \begin{lstlisting}
-    const Tromsø = gpsCoordinates["Tromsø"]; // Norway
-    const { latitude: lat, longitude: lon } = Tromsø;
-    const rlat = toRadian(lat);
-    const psi1 = toMercator(rlat, true);
-    const psi2 = toMercator(rlat);
-    const N_ellipsoid = earthMajorAxis * psi1;
-    const N_sphere = earthMajorAxis * psi2;
-    const ndiff = Math.abs(N_ellipsoid - N_sphere);
-    console.log(`Northing difference (${lat}): ${ndiff.toFixed(2)} km`);
-    // Northing difference (69.6517): 40.11 km
-
-    const latGlobe = toDegrees(toSpherical(psi1));
-    const locGlobe = { latitude: latGlobe, longitude: lon };
-    const gdiff = haversine(loc, locGlobe).km;
-    console.log(`Ground difference (${lat}): ${gdiff.toFixed(2)} km`);
-    // Ground difference (69.6517): 13.97 km
+    const [ndifT,gdifT] = |\href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html#northingDifference}{northingDifference}|("Tromsø") // Norway
+    const [ndifM,gdifM] = |\href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html#northingDifference}{northingDifference}|("Martinitoren") // Netherlands
 \end{lstlisting}
 
+\begin{description}
+\item[ndifT:] Northing difference (69.6517\textdegree): 40.11 km
+\item[gdifT:] Ground difference (69\textdegree\ 39' 6'' N): 13.97 km
+\item[ndifM:] Northing difference (53.2225\textdegree): 34.25 km
+\item[gdifM:] Ground difference (53\textdegree\ 13' 21'' N): 20.53 km
+\end{description}
+
+\vspace{0.5cm}
 Nonetheless, all formulae implemented in Navigare consider the globe as a perfect sphere.
 The only exceptions are functions
 \href{https://krotalias.github.io/cwdc/13-webgl/extras/doc-light/global.html#calculateLoxodromeDistanceWGS84}{calculateLoxodromeDistanceWGS84}
