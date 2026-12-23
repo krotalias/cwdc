@@ -822,14 +822,16 @@
  *      <img src="../textures/maps/BigEarth.jpg" height="340" title="earth from nasa">
  *      <img src="../images/spherical-projection.png" height="340" title="spherical projection">
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection: x = R θ, y = R φ</a>
+ *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection: x = R θ, y = R φ <br> φ ∈ [0, π], (x,y) ∈ [-180°, 180°] x [-90°, 90°], aspect 2:1 </a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
  *      <a href="https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_projection_Square.JPG"><img src="../images/world-map-Mercator.jpg" height="340" title="mercator world map">
+ *      <img src="../images/merc-proj.png" height="340" title="mercator projection">
+ *      <br>
  *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map">
  *      <figcaption style="font-size: 150%">
- *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: x = R θ, y(φ) = R ln [tan (π/4 + φ/2)]</a>
+ *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: x = R θ, y(φ) = R ln [tan (π/4 + φ/2)] <br> φ ∈ [-85°, 85°], (x,y) ∈ [-π, π] x [-π, π], aspect 1:1</a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
@@ -839,7 +841,7 @@
  *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
  *      <a href="https://commons.wikimedia.org/wiki/File:Trigonometry.svg"><img src="../images/Trigonometry.png" height="340" title="Spherical Mercator projection"></a>
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: x = R θ , y(φ) = R tan(φ)</a><br>
+ *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: x = R θ , y(φ) = R tan(φ) <br> φ ∈ [-72°, 72°], aspect 1:1</a><br>
  *      <a href="https://www.youtube.com/watch?v=kIID5FDi2JQ&pp=0gcJCdgAo7VqN5tD">(Mercator is not a cylindrical <u>radial</u> projection)</a>
  *      </figcaption>
  *      </figure>
