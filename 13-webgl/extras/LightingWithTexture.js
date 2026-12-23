@@ -826,10 +826,12 @@
  *      </figcaption>
  *      </figure>
  * @see <figure>
- *      <a href="https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_projection_Square.JPG"><img src="../images/world-map-Mercator.jpg" height="340" title="mercator world map">
+ *      <a href="https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_projection_Square.JPG">
+ *      <img src="../images/world-map-Mercator.jpg" height="340" title="mercator world map"></a>
  *      <img src="../images/merc-proj.png" height="340" title="mercator projection">
  *      <br>
- *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map">
+ *      <a href="https://www.merkator.com/nl/wp-content/uploads/2025/09/Scherm%C2%ADafbeelding-2025-09-04-om-09.23.33.jpg">
+ *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map"></a>
  *      <figcaption style="font-size: 150%">
  *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: x = R θ, y(φ) = R ln [tan (π/4 + φ/2)] <br> φ ∈ [-85°, 85°], (x,y) ∈ [-π, π] x [-π, π], aspect 1:1</a>
  *      </figcaption>
@@ -846,13 +848,14 @@
  *      </figcaption>
  *      </figure>
  * @see <figure>
- *      <img src="../images/twoproj.gif" title="mercator projection">
+ *      <a href="https://personal.math.ubc.ca/~israel/m103/mercator/mercator.html">
+ *      <img src="../images/twoproj.gif" title="mercator projection"></a>
  *      <figcaption style="font-size: 200%">
  *      <a href="https://www.youtube.com/watch?v=CPQZ7NcQ6YQ">Wrong (left) x Correct (right)</a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
- *      <img src="../images/country-sizes.png" height="512" title="mercator world map">
+ *      <img src="../images/country-sizes.png" height="512" width="694" title="mercator world map">
  *      <figcaption style="font-size: 200%">
  *      <a href="https://engaging-data.com/country-sizes-mercator/">Real Country Sizes Shown on Mercator Projection</a>
  *      </figcaption>
