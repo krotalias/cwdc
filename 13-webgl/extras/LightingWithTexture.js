@@ -812,17 +812,22 @@
  * @see <iframe title="Mercator World Map" style="width: 970px; height: 600px; transform-origin: 70px 80px; transform: scale(0.45);" src="/cwdc/13-webgl/extras/LightingWithTexture2.html"></iframe>
  * @see <iframe title="Equirectangular World Map" style="position: relative; top: -280px; margin-bottom: -600px; width: 970px; height: 600px; transform-origin: 70px 0px; transform: scale(0.45);" src="/cwdc/13-webgl/extras/LightingWithTexture.html"></iframe>
  * @see <figure>
- *      <img src="../images/teapot.png" height="310" title="Utah teapot">
- *      <img src="../textures/pattern/check1024border.png" title="1024x1024 checkboard texture" height="310">
- *      <img src="../images/sphere2.png" height="309" title="Sphere">
- *      <img src="../textures/pattern/uv_grid_opengl.jpg" title="1024x1024 grid texture" height="310">
+ *      <a href="../images/teapot.png">
+ *      <img src="../images/teapot.png" height="310" title="Utah teapot"></a>
+ *      <a href="../textures/pattern/check1024border.png">
+ *      <img src="../textures/pattern/check1024border.png" title="1024x1024 checkboard texture" height="310"></a>
+ *      <a href="../images/sphere2.png">
+ *      <img src="../images/sphere2.png" height="309" title="Sphere"></a>
+ *      <a href="../textures/pattern/uv_grid_opengl.jpg">
+ *      <img src="../textures/pattern/uv_grid_opengl.jpg" title="1024x1024 grid texture" height="310"></a>
  *      <figcaption style="font-size: 200%">{@link cartesian2Spherical North Pole (y-axis)}</figcaption>
  *      </figure>
  * @see <figure>
- *      <img src="../textures/maps/BigEarth.jpg" height="340" title="earth from nasa">
+ *      <a href="https://evl.uic.edu/pape/data/Earth/2048/BigEarth.jpg">
+ *      <img src="../textures/maps/BigEarth.jpg" height="340" title="earth from nasa"></a>
  *      <img src="../images/spherical-projection.png" height="340" title="spherical projection">
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection: x = R θ, y = R φ <br> φ ∈ [0, π], (x,y) ∈ [-180°, 180°] x [-90°, 90°], aspect 2:1 </a>
+ *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection: x = R θ, y = R φ <br> φ ∈ [0, π], (x,y) ∈ R[-180°, 180°] x R[-90°, 90°], aspect 2:1 </a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
@@ -831,7 +836,7 @@
  *      <a href="https://www.brainkart.com/article/Cylindrical-Equal-Area-Projection---Lambert---s-Cylindrical-Equal-area-projection_41153/">
  *      <img src="../images/qdxQiE5.jpg" height="200" title="earth from nasa"></a>
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection">Lambert Cylindrical Equal-Area projection: x = R θ, y = R sin φ <br> φ ∈ [-π/2, π/2], (x,y) ∈ R[-π, π] x R[-1, 1], aspect π :1 </a>
+ *      <a href="https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection">Lambert Cylindrical Equal-Area projection: x = R θ, y(φ) = R sin(φ) <br> φ ∈ [-π/2, π/2], (x,y) ∈ R[-π, π] x R[-1, 1], aspect π :1 </a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
