@@ -1718,6 +1718,7 @@
     "São Paulo": {
         "country": "São Paulo (Brazil)",
         "remarkable": [
+            "Right along the Tropic of Capricorn, -23.435784°S",
             "Founding of São Paulo by Jesuits, 25 January 1554",
             "Miguel Alberto Crispim Rodrigo da Costa (Major), 1855-1959",
             "Public force of São Paulo (cavalry commander), 1870-1931",
@@ -6113,6 +6114,18 @@
         ],
         "latitude": 73.807222,
         "longitude": 54.981667
+    },
+    "Abu Dhabi": {
+        "country": "United Arab Emirates",
+        "remarkable": [
+            "Right on the Tropic of Cancer, 23.43578°N",
+            "Founded as a trading post, 1761",
+            "Emirate of Abu Dhabi (British protectorate), 8 January 1820",
+            "Discovery of oil, 1958",
+            "Establishment of the United Arab Emirates (UAE), 2 December 1971"
+        ],
+        "latitude": 24.466667,
+        "longitude": 54.366667
     },
     "Pasargadae": {
         "country": "Persia (Iran)",
