@@ -408,6 +408,14 @@
  * The projection is neither equal area nor conformal.
  * In particular, the plate carrée (<em>flat square</em>) has become a standard for
  * {@link https://gisgeography.com/best-free-gis-data-sources-raster-vector/ global raster datasets}.
+ *
+ * <p>The plate carrée projection is a non-perspective cylindrical projection
+ * (a special case of the equirectangular projection) that maps a sphere onto
+ * a cylinder tangent to the equator, then unrolls that cylinder into a flat 2:1
+ * rectangle of equally spaced squares. Unlike a perspective cylinder projection
+ * (such as central cylindrical), it doesn't shoot rays from the Earth's center.
+ * Instead, it copies latitude and longitude directly as linear coordinates. </p>
+ *
  * Loxodromes are no longer straight lines on the equirectangular projection, but possess a sigmoid shape,
  * rendering them unusable for navigation purposes.</p>
  * <figure>
@@ -827,7 +835,9 @@
  *      <img src="../textures/maps/BigEarth.jpg" height="340" title="earth from nasa"></a>
  *      <img src="../images/spherical-projection.png" height="340" title="spherical projection">
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection: x = R θ, y = R φ <br> φ ∈ [0, π], (x,y) ∈ R[-180°, 180°] x R[-90°, 90°], aspect 2:1 </a>
+ *      <a href="https://en.wikipedia.org/wiki/Equirectangular_projection">Equirectangular projection (plate carrée): <br>
+ *      x = R θ, y = R φ <br> φ ∈ [0, π], θ ∈ [0, 2π) <br>
+ *      (x,y) ∈ R[0, 2π] x R[0, π], aspect 2:1 </a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
@@ -836,7 +846,9 @@
  *      <a href="https://www.brainkart.com/article/Cylindrical-Equal-Area-Projection---Lambert---s-Cylindrical-Equal-area-projection_41153/">
  *      <img src="../images/qdxQiE5.jpg" height="200" title="earth from nasa"></a>
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection">Lambert Cylindrical Equal-Area projection: x = R θ, y(φ) = R sin(φ) <br> φ ∈ [-π/2, π/2], (x,y) ∈ R[-π, π] x R[-1, 1], aspect π :1 </a>
+ *      <a href="https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection">Lambert Cylindrical Equal-Area projection:  <br>
+ *      x = R θ, y(φ) = R sin(φ) <br> φ ∈ [-π/2, π/2], θ ∈ [-π, π], <br>
+ *      (x,y) ∈ R[-π, π] x R[-1, 1], aspect π :1 </a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
@@ -848,7 +860,9 @@
  *      <a href="https://www.merkator.com/nl/wp-content/uploads/2025/09/Scherm%C2%ADafbeelding-2025-09-04-om-09.23.33.jpg">
  *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map"></a>
  *      <figcaption style="font-size: 150%">
- *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: x = R θ, y(φ) = R ln [tan (π/4 + φ/2)] <br> φ ∈ [-85°, 85°], (x,y) ∈ R[-π, π] x R[-π, π], aspect 1:1</a>
+ *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: <br>
+ *      x = R θ, y(φ) = R ln [tan (π/4 + φ/2)] <br> φ ∈ [-85.0511°, 85.0511°], θ ∈ [-180°, 180°] <br>
+ *      (x,y) ∈ R[-π, π] x R[-π, π], aspect 1:1</a>
  *      </figcaption>
  *      </figure>
  * @see <figure>
@@ -858,7 +872,10 @@
  *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
  *      <a href="https://commons.wikimedia.org/wiki/File:Trigonometry.svg"><img src="../images/Trigonometry.png" height="340" title="Spherical Mercator projection"></a>
  *      <figcaption style="font-size: 150%">
- *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: x = R θ , y(φ) = R tan(φ) <br> φ ∈ [-72°, 72°], aspect 1:1</a><br>
+ *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: <br>
+ *      x = R θ , y(φ) = R tan(φ) <br>
+ *      φ ∈ [-72.3432°, 72.3432°], θ ∈ [-180°, 180°] <br>
+ *      (x,y) ∈ R[-π, π] x R[-π, π], aspect 1:1</a> <br>
  *      <a href="https://www.youtube.com/watch?v=kIID5FDi2JQ&pp=0gcJCdgAo7VqN5tD">(Mercator is not a cylindrical <u>radial</u> projection)</a>
  *      </figcaption>
  *      </figure>
