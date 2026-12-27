@@ -2137,7 +2137,7 @@ let searchPredicate = searchByAnything;
  * Search result.
  * @type {Array<String>}
  */
-let searchResult;
+let searchResult = [];
 
 /**
  * Object with arrays of city names ordered by different keys.
@@ -4693,7 +4693,7 @@ function drawLinesOnImage(canvasimg = element.canvasimg, clear = true) {
   if (selector.equator) {
     const location = getLatLon(gpsCoordinates[currentLocation]);
     const prev = getLatLon(previousLocation);
-    const dlong = location.longitude - previousLocation.longitude;
+    const dlong = location.longitude - prev.longitude;
 
     const projection = mercator ? rhumbLine : equiLox;
     // antimeridian crossing testing - break line in two segments
