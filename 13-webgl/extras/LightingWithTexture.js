@@ -1163,6 +1163,27 @@ const animSong = "/cwdc/13-webgl/extras/mp3/Golden (Huntrix song).mp3";
  */
 
 /**
+ * Returns an array with all float numbers extracted from a string.
+ * @param {String} str given string.
+ * @returns {Array<Number>} array of numbers extracted from the string, or empty if no match.
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match String.prototype.match()}
+ */
+const extractNumbers = (str) =>
+  str.match(/[+-]?\d+(\.\d+)?/g)?.map((v) => parseFloat(v)) || [];
+
+/**
+ * Returns an object with the latitude and longitude from the given location.
+ * @param {Object} location given location.
+ * @returns {Object<{latitude: Number, longitude: Number}>} cloned {@link GCS} coordinates.
+ */
+function getLatLon(location) {
+  return {
+    latitude: location.latitude,
+    longitude: location.longitude,
+  };
+}
+
+/**
  * Convert degrees to radians.
  * @param {Number} a angle in degrees.
  * @return {Number} angle in radians.
@@ -4670,8 +4691,8 @@ function drawLinesOnImage(canvasimg = element.canvasimg, clear = true) {
   }
 
   if (selector.equator) {
-    const location = { ...gpsCoordinates[currentLocation] };
-    const prev = { ...previousLocation };
+    const location = getLatLon(gpsCoordinates[currentLocation]);
+    const prev = getLatLon(previousLocation);
     const dlong = location.longitude - previousLocation.longitude;
 
     const projection = mercator ? rhumbLine : equiLox;
@@ -4745,7 +4766,7 @@ function drawLocationsOnImage(canvasimg = element.canvasimg) {
 
   for (const location of cities.country) {
     const gps = gpsCoordinates[location];
-    const uv = gcs2UV(gps);
+    const uv = gcs2UV(getLatLon(gps));
     uv.t = 1 - uv.t;
     if (mercator) {
       // mercator projection
@@ -7460,7 +7481,7 @@ function pointsOnLoxodrome(loc1, loc2, n = nsegments) {
   }
 
   const dlong = loc2.longitude - loc1.longitude;
-  const loc22 = { ...loc2 };
+  const loc22 = getLatLon(loc2);
   // antimeridian crossing testing
   if (dlong > 180) {
     loc22.longitude -= 360;
