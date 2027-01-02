@@ -39,7 +39,7 @@
  * {@link previousLocation previous} to the {@link currentLocation current location}.
  * Loxodrome {@link event:changeLoxodromecheckBox checkbox} must be checked in the interface.</li>
  * <br>
- * <li>Around the World in 618 <a href="../images/Bunny.mp4">Historical Figures</a>:
+ * <li>Around the World in 620 <a href="../images/Bunny.mp4">Historical Figures</a>:
  * presents a summary of each location visited by using the {@link event:keydown arrow keys} or
  * {@link event:pointerup-theCanvas clicking} on the bottom right or left
  * of the globe canvas (to advance or recede).</li>
@@ -511,7 +511,7 @@
  * or <a href="../doc/TeseKevinWeiler.pdf">radial-edge</a> data structures required in
  * {@link https://www.sciencedirect.com/science/article/abs/pii/S0010448596000668?via%3Dihub solid modeling}.
  *
- * <p><b style="font-size: 150%;">Around The World in <a href="../images/Brazil.mp4"> 618 historical figures</a>.</b></p>
+ * <p><b style="font-size: 150%;">Around The World in <a href="../images/Brazil.mp4"> 620 historical figures</a>.</b></p>
  * <p>When a child has to study history, he/she is generally not able to visualize the actual location of an event.
  * For instance, where were the locations of Thrace, Anatolia, Troy, the Parthian Empire, the Inca Empire, and Rapa Nui?</p>
  *
@@ -526,24 +526,17 @@
  * {@link https://math.hws.edu/graphicsbook/ Computer Graphics}
  * for rendering theory and pipelines, and {@link https://en.wikipedia.org/wiki/Web_development Web Development} frameworks to display and
  * run the interactive visual content in a browser.
- * However, Computer Graphics has become a commodity, much like database management;
- * everyone utilizes it, yet very few people are interested in understanding the underlying mechanics.
+ * However, although many programmers utilize Computer Graphics, very few of them understand its underlying mechanics.
  * This trend poses a challenge for educators, as it becomes increasingly important to
  * inspire curiosity and a deeper appreciation for the artistic and technical aspects of graphics programming.
  * By focusing on foundational principles, we encourage students to explore beyond the surface and engage
  * with the creative possibilities that computer graphics offers.</p>
  *
  * <p>
- * The advantages of using WebGL for graphics programming are numerous, including greater flexibility in building
- * interfaces. Nonetheless, Navigare has evaluated alternative
- * libraries and frameworks that could enhance the user experience and streamline development.
- *
+ * The advantages of using WebGL for graphics programming are numerous, including greater flexibility in building interfaces.
+ * Nonetheless, Navigare has evaluated alternative libraries and frameworks that could enhance the user experience and streamline development.
  * Ultimately, the goal is to create an environment where students feel empowered to experiment and innovate,
- * pushing the boundaries of what they can achieve in graphics programming.</p>
- *
- * Although everything could have been implemented using a package such as three.js only,
- * {@link https://threejs.org/docs/#OrbitControls OrbitControls}
- * does not provide the flexibility needed to build the interface.
+ * pushing the boundaries of what they can achieve in graphics programming.
  *
  * <p><i>Navigare</i> used no AI and each event was researched about its history
  * for dating the occurrences associated with a site.
@@ -842,9 +835,9 @@
  *      </figure>
  * @see <figure>
  *      <a href="https://en.wikipedia.org/wiki/File:Lambert_cylindrical_equal-area_projection_SW.jpg">
- *      <img src="../images/Lambert_cylindrical_equal-area_projection_SW.jpg" height="166" title="earth from nasa"></a>
+ *      <img src="../images/Lambert_cylindrical_equal-area_projection_SW.jpg" height="166" title="Cylindrical Equal Area Projection"></a>
  *      <a href="https://www.brainkart.com/article/Cylindrical-Equal-Area-Projection---Lambert---s-Cylindrical-Equal-area-projection_41153/">
- *      <img src="../images/qdxQiE5.jpg" height="200" title="earth from nasa"></a>
+ *      <img src="../images/qdxQiE5.jpg" height="200" title="Cylindrical Equal Area Projection"></a>
  *      <figcaption style="font-size: 150%">
  *      <a href="https://en.wikipedia.org/wiki/Lambert_cylindrical_equal-area_projection">Lambert Cylindrical Equal-Area projection:  <br>
  *      x = R θ, y(φ) = R sin(φ) <br> φ ∈ [-π/2, π/2], θ ∈ [-π, π], <br>
@@ -853,12 +846,12 @@
  *      </figure>
  * @see <figure>
  *      <a href="https://en.wikipedia.org/wiki/Mercator_projection#/media/File:Mercator_projection_Square.JPG">
- *      <img src="../images/world-map-Mercator.jpg" height="340" title="mercator world map"></a>
+ *      <img src="../images/world-map-Mercator.jpg" height="340" title="Mercator world map"></a>
  *      <a href="https://math.stackexchange.com/questions/42838/mercator-versus-cylindrical-projections">
- *      <img src="../images/merc-proj.png" height="340" title="mercator projection"></a>
+ *      <img src="../images/merc-proj.png" height="340" title="Mercator projection"></a>
  *      <br>
  *      <a href="https://www.merkator.com/nl/wp-content/uploads/2025/09/Scherm%C2%ADafbeelding-2025-09-04-om-09.23.33.jpg">
- *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="mercator world map"></a>
+ *      <img src="../images/mercator-projection-world-map-political.png" height="340" title="Mercator world map political"></a>
  *      <figcaption style="font-size: 150%">
  *      <a href="https://www.britannica.com/science/Mercator-projection">Mercator Projection: <br>
  *      x = R θ, y(φ) = R ln [tan (π/4 + φ/2)] <br> φ ∈ [-85.0511°, 85.0511°], θ ∈ [-180°, 180°] <br>
@@ -866,11 +859,11 @@
  *      </figcaption>
  *      </figure>
  * @see <figure>
- *      <a href="https://en.wikipedia.org/wiki/File:Central_cylindric_projection_square.JPG"><img src="../images/Central_cylindric_projection_square.jpg" height="340" title="Spherical Mercator projection"></a>
- *      <a href="https://blog.studioblueplanet.net/archives/972"><img src="../images/central-cylindrical-projection.png" height="340" title="mercator projection"></a>
+ *      <a href="https://en.wikipedia.org/wiki/File:Central_cylindric_projection_square.JPG"><img src="../images/Central_cylindric_projection_square.jpg" height="340" title="Central Cylindrical Projection (square)"></a>
+ *      <a href="https://blog.studioblueplanet.net/archives/972"><img src="../images/central-cylindrical-projection.png" height="340" title="Central Cylindrical Radial Projection"></a>
  *      <br>
  *      <a href="../images/sphericalmercator.png"><img src="../images/sphericalmercator.png" height="340" title="Spherical Mercator projection"></a>
- *      <a href="https://commons.wikimedia.org/wiki/File:Trigonometry.svg"><img src="../images/Trigonometry.png" height="340" title="Spherical Mercator projection"></a>
+ *      <a href="https://commons.wikimedia.org/wiki/File:Trigonometry.svg"><img src="../images/Trigonometry.png" height="340" title="Trigonometry"></a>
  *      <figcaption style="font-size: 150%">
  *      <a href="https://en.wikipedia.org/wiki/Central_cylindrical_projection">Central Cylindrical Projection: <br>
  *      x = R θ , y(φ) = R tan(φ) <br>
@@ -881,7 +874,7 @@
  *      </figure>
  * @see <figure>
  *      <a href="https://personal.math.ubc.ca/~israel/m103/mercator/mercator.html">
- *      <img src="../images/twoproj.gif" title="mercator projection"></a>
+ *      <img src="../images/twoproj.gif" title="Areal inflation grows quadratically"></a>
  *      <figcaption style="font-size: 200%">
  *      <a href="https://www.youtube.com/watch?v=CPQZ7NcQ6YQ">Wrong (left) x Correct (right)</a>
  *      </figcaption>
